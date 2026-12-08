@@ -32,6 +32,12 @@
             --radius: 16px;
             --radius-sm: 11px;
             --shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+            --accent-2: #8ef9c3;
+            --accent-3: #7cc4ff;
+            --violet: #b69cff;
+            --glass: rgba(17, 25, 35, 0.72);
+            --glass-strong: rgba(19, 29, 40, 0.85);
+            --glow-accent: 0 0 0 1px rgba(193, 255, 90, 0.28), 0 10px 40px rgba(193, 255, 90, 0.16);
         }
 
         *, *::before, *::after {
@@ -50,8 +56,9 @@
             margin: 0;
             overflow-x: hidden;
             background:
-                radial-gradient(ellipse at 82% -10%, rgba(110, 154, 79, 0.12), transparent 42%),
-                radial-gradient(ellipse at 32% 8%, rgba(75, 121, 145, 0.10), transparent 36%),
+                radial-gradient(ellipse 90% 55% at 82% -18%, rgba(110, 154, 79, 0.20), transparent 46%),
+                radial-gradient(ellipse 75% 45% at 26% 10%, rgba(75, 121, 145, 0.16), transparent 38%),
+                radial-gradient(ellipse 70% 60% at 50% 115%, rgba(150, 110, 255, 0.12), transparent 46%),
                 var(--bg);
             color: var(--text);
             font: 400 14px/1.55 var(--font);
@@ -70,7 +77,35 @@
             inset: 0;
             z-index: -3;
             pointer-events: none;
-            background: radial-gradient(ellipse at 80% 0%, #15221c 0, transparent 45%), var(--bg-deep);
+            overflow: hidden;
+            background: var(--bg-deep);
+        }
+        #bg-canvas::before,
+        #bg-canvas::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            will-change: transform;
+        }
+        #bg-canvas::before {
+            width: 55vw; height: 42vh; left: -12%; top: -18%;
+            background: radial-gradient(circle at center, rgba(193,255,90,0.32), transparent 62%);
+            animation: auroraDriftA 26s ease-in-out infinite alternate;
+        }
+        #bg-canvas::after {
+            width: 48vw; height: 40vh; right: -10%; top: 34%;
+            background: radial-gradient(circle at center, rgba(124,196,255,0.26), transparent 62%);
+            animation: auroraDriftB 32s ease-in-out infinite alternate;
+        }
+        @keyframes auroraDriftA {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to   { transform: translate3d(9vw, 7vh, 0) scale(1.14); }
+        }
+        @keyframes auroraDriftB {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to   { transform: translate3d(-10vw, -9vh, 0) scale(1.18); }
         }
         #particle-canvas, #matrix-canvas, #meme-canvas, #scanlines, #glitch-overlay {
             position: fixed;
@@ -365,12 +400,22 @@
         section h3 { font-size: 1.02rem; letter-spacing: -0.02em; margin: 0 0 14px; }
 
         .eyebrow, .hero-subtitle {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             margin: 0 0 8px;
             color: var(--accent);
             font-size: 0.68rem;
             font-weight: 850;
             letter-spacing: 0.18em;
             text-transform: uppercase;
+        }
+        .eyebrow::before, .hero-subtitle::before {
+            content: '';
+            width: 26px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent));
         }
 
         .hero-title {
@@ -383,10 +428,17 @@
 
         .rainbow-text {
             color: transparent;
-            background: linear-gradient(100deg, #f3f8f8 10%, var(--accent) 52%, #7ef0bc 95%);
+            background: linear-gradient(100deg, #f7fbff 8%, var(--accent) 42%, var(--accent-3) 72%, #f7fbff 96%);
+            background-size: 220% 100%;
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: rainbowFlow 6s linear infinite;
+            filter: drop-shadow(0 0 26px rgba(193, 255, 90, 0.22));
+        }
+        @keyframes rainbowFlow {
+            from { background-position: 0% 50%; }
+            to   { background-position: 100% 50%; }
         }
 
         .home-accent-bar {
@@ -456,14 +508,16 @@
         .btn:active, .game-btn:active { transform: translateY(0); }
 
         .btn-primary {
-            border-color: var(--accent);
-            background: var(--accent);
-            color: #0e1609;
+            border-color: transparent;
+            background: linear-gradient(120deg, var(--accent) 0%, #d7ff94 55%, var(--accent-2) 100%);
+            color: #101a08;
+            box-shadow: 0 6px 26px rgba(193, 255, 90, 0.28);
         }
         .btn-primary:hover {
-            border-color: #d7ff94;
-            background: #d7ff94;
-            color: #0e1609;
+            border-color: transparent;
+            background: linear-gradient(120deg, #d9ff8f 0%, #eaffb2 55%, var(--accent-2) 100%);
+            color: #101a08;
+            box-shadow: 0 10px 36px rgba(193, 255, 90, 0.4);
         }
 
         .btn-danger {
@@ -580,15 +634,29 @@
             padding: 18px;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            background: linear-gradient(145deg, rgba(21, 31, 43, 0.98), rgba(12, 18, 26, 0.98));
-            transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+            background: linear-gradient(160deg, rgba(26, 38, 52, 0.78), rgba(13, 20, 29, 0.9));
+            backdrop-filter: blur(14px) saturate(1.2);
+            -webkit-backdrop-filter: blur(14px) saturate(1.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.4), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -80%;
+            width: 55%; height: 100%;
+            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+            transform: skewX(-18deg);
+            transition: left 0.7s ease;
+            pointer-events: none;
         }
         .card:hover {
-            border-color: rgba(193, 255, 90, 0.45);
-            background: linear-gradient(145deg, #1a2836, #111923);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+            border-color: rgba(193, 255, 90, 0.5);
+            background: linear-gradient(160deg, rgba(30, 44, 60, 0.88), rgba(16, 24, 34, 0.94));
+            transform: translateY(-5px) scale(1.015);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), 0 0 34px rgba(193, 255, 90, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
+        .card:hover::after { left: 125%; }
 
         .card:has(img) {
             justify-content: flex-start;
@@ -1135,6 +1203,174 @@
                 transition-duration: 0.01ms !important;
             }
         }
+        /* ====== LAUNCHPAD V15.6 — OFFLINE PACKAGER & UI OVERHAUL ====== */
+        :root { --offline-green: #7ef0bc; }
+
+        .game-chip {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 12px; border-radius: 999px;
+            font-size: 0.62rem; font-weight: 850; letter-spacing: 0.14em;
+            color: var(--muted);
+            background: rgba(19, 28, 39, 0.75);
+            border: 1px solid rgba(164, 191, 209, 0.2);
+            white-space: nowrap;
+        }
+        .game-chip .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; transition: background 0.2s ease, box-shadow 0.2s ease; }
+        .game-chip.ready { color: var(--offline-green); border-color: rgba(126, 240, 188, 0.4); background: rgba(24, 41, 34, 0.6); box-shadow: 0 0 22px rgba(126, 240, 188, 0.14); }
+        .game-chip.ready .pill-dot { background: var(--offline-green); box-shadow: 0 0 10px rgba(126, 240, 188, 0.8); animation: pulseDot 1.6s ease-in-out infinite; }
+        .game-chip.warn { color: var(--warning); border-color: rgba(255, 204, 112, 0.4); background: rgba(43, 34, 20, 0.6); }
+        .game-chip.warn .pill-dot { background: var(--warning); box-shadow: 0 0 10px rgba(255, 204, 112, 0.7); }
+        @keyframes pulseDot { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+        .game-session-timer { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+
+        .game-btn-download {
+            border-color: rgba(126, 240, 188, 0.45); color: var(--offline-green);
+            background: linear-gradient(145deg, rgba(26, 44, 34, 0.85), rgba(16, 25, 33, 0.9));
+        }
+        .game-btn-download:hover { border-color: var(--offline-green); color: #eafff3; box-shadow: 0 0 22px rgba(126, 240, 188, 0.25); }
+
+        /* Offline modal */
+        #offline-modal {
+            position: fixed; inset: 0; z-index: 6000; display: none; align-items: center; justify-content: center; padding: 20px;
+            background: rgba(4, 8, 12, 0.72); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+        }
+        #offline-modal.active { display: flex; animation: modalIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.92) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .offline-panel {
+            width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 24px;
+            border-radius: 22px; border: 1px solid rgba(164, 191, 209, 0.2);
+            background: linear-gradient(165deg, rgba(27, 41, 56, 0.92), rgba(13, 19, 28, 0.95));
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        .offline-current-game {
+            display: flex; align-items: center; gap: 14px; padding: 13px 15px; margin-bottom: 14px;
+            border-radius: 14px; border: 1px solid rgba(164, 191, 209, 0.16);
+            background: linear-gradient(140deg, rgba(20, 32, 45, 0.8), rgba(13, 20, 29, 0.85));
+        }
+        .offline-game-icon { font-size: 1.9rem; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+        .offline-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px; }
+        @media (max-width: 560px) { .offline-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .offline-stat {
+            padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(164, 191, 209, 0.14);
+            background: rgba(15, 23, 32, 0.7); display: flex; flex-direction: column; gap: 6px; min-width: 0;
+        }
+        .offline-stat-label { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+        .offline-stat-value { font-size: 0.84rem; font-weight: 780; color: #e7f2ef; overflow-wrap: anywhere; }
+        .offline-progress { height: 8px; border-radius: 999px; background: rgba(10, 16, 22, 0.85); border: 1px solid rgba(164, 191, 209, 0.14); overflow: hidden; margin-bottom: 12px; }
+        #offline-progress-bar { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--offline-green)); box-shadow: 0 0 14px rgba(193, 255, 90, 0.5); transition: width 0.3s ease; }
+        .offline-status-msg { font-size: 0.8rem; color: var(--muted); min-height: 2.6em; margin-bottom: 12px; overflow-wrap: anywhere; line-height: 1.5; }
+        .offline-hint { margin: 14px 0 0; font-size: 0.7rem; color: var(--muted); opacity: 0.85; text-align: center; line-height: 1.6; }
+
+        /* Offline home library */
+        .offline-library-card {
+            margin: 4px 0 26px; padding: 16px 18px; border-radius: 18px;
+            border: 1px solid rgba(164, 191, 209, 0.16);
+            background: linear-gradient(150deg, rgba(24, 36, 50, 0.62), rgba(12, 18, 27, 0.75));
+            backdrop-filter: blur(12px) saturate(1.25); -webkit-backdrop-filter: blur(12px) saturate(1.25);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .offline-library-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+        .offline-home-count { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+        .offline-home-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+        .offline-home-item {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+            padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(164, 191, 209, 0.14);
+            background: rgba(15, 23, 32, 0.6);
+        }
+        .offline-home-item .oi-name { font-weight: 780; font-size: 0.88rem; overflow-wrap: anywhere; }
+        .offline-home-item .oi-meta { color: var(--muted); font-size: 0.68rem; }
+        .offline-home-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+        .offline-mini-btn {
+            padding: 6px 11px; font-size: 0.72rem; min-height: 30px; border-radius: 9px; cursor: pointer;
+            border: 1px solid rgba(164, 191, 209, 0.22); background: rgba(20, 31, 42, 0.75); color: #e7f2ef; font-weight: 700;
+        }
+        .offline-mini-btn:hover { border-color: var(--offline-green); color: #eafff3; box-shadow: 0 0 16px rgba(126, 240, 188, 0.2); }
+        .offline-mini-btn.danger { border-color: rgba(255, 126, 142, 0.35); color: #ffb8c0; }
+        .offline-mini-btn.danger:hover { background: rgba(255, 126, 142, 0.16); box-shadow: none; border-color: rgba(255, 126, 142, 0.55); }
+
+        /* Toast & modal polish */
+        #toast {
+            background: linear-gradient(150deg, rgba(20, 32, 45, 0.96), rgba(12, 19, 28, 0.97));
+            border: 1px solid rgba(193, 255, 90, 0.3);
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 26px rgba(193, 255, 90, 0.14);
+        }
+        #custom-game-modal {
+            background: rgba(5, 9, 14, 0.74); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3);
+        }
+
+        /* Game bar polish */
+        .game-bar { background: linear-gradient(160deg, rgba(13, 20, 29, 0.96), rgba(8, 12, 19, 0.95)); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+        #active-game-name { font-size: 0.98rem; font-weight: 850; letter-spacing: 0.01em; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+
+        /* Home widget row polish */
+        .widget { transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; backdrop-filter: blur(12px) saturate(1.25); -webkit-backdrop-filter: blur(12px) saturate(1.25); }
+        .widget:hover { transform: translateY(-2px); border-color: rgba(193, 255, 90, 0.3); box-shadow: 0 14px 34px rgba(0,0,0,0.32); }
+        .widget-val { text-shadow: 0 2px 14px rgba(193, 255, 90, 0.15); }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 10px; height: 10px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(164, 191, 209, 0.22); border-radius: 999px; border: 2px solid var(--bg); }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(193, 255, 90, 0.35); }
+
+        /* Focus glow */
+        :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent), 0 0 22px rgba(193, 255, 90, 0.35); border-radius: 8px; }
+
+/* V16 OVERHAUL — GLASS UI & LAYOUT */
+:root { --sidebar-w: 272px; }
+html { --radius: 20px; }
+
+@media (min-width: 901px) {
+    .nav-wrapper { position: fixed; top: 16px; bottom: 16px; left: 16px; width: var(--sidebar-w); height: auto; border-radius: 24px; border: 1px solid var(--border); background: color-mix(in srgb, var(--glass-strong) 84%, transparent); backdrop-filter: blur(24px) saturate(160%); -webkit-backdrop-filter: blur(24px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 26px 70px rgba(0,0,0,0.45); padding: 20px 12px 16px; }
+    .brand-header { border-bottom: none; padding: 4px 12px 18px; margin-bottom: 8px; }
+    .nav li a { min-height: 42px; padding: 10px 14px; border-radius: 13px; letter-spacing: 0.01em; font-size: 0.88rem; }
+    .nav li a.active { background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent-2) 10%, transparent)); border-color: color-mix(in srgb, var(--accent) 38%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 3px 0 0 var(--accent); }
+    .status-bar { position: sticky; top: 16px; margin-left: calc(var(--sidebar-w) + clamp(16px, 3vw, 36px)); border-radius: 18px; border: 1px solid var(--border); background: color-mix(in srgb, var(--glass-strong) 82%, transparent); backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 16px 50px rgba(0,0,0,0.4); padding: 10px clamp(18px,3vw,32px); }
+    section { margin-left: calc(var(--sidebar-w) + clamp(16px, 3vw, 36px)); padding-top: 22px; }
+    section#home { position: relative; overflow: hidden; border-radius: 28px; border: 1px solid var(--border); background: linear-gradient(155deg, color-mix(in srgb, var(--glass) 92%, transparent), color-mix(in srgb, var(--bg-deep) 78%, transparent)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 30px 80px rgba(0,0,0,0.42); padding: clamp(28px,4vw,46px) clamp(24px,3.5vw,44px); }
+    section#home::before { content: ''; position: absolute; top: 0; left: -55%; width: 40%; height: 100%; background: linear-gradient(105deg, transparent, rgba(255,255,255,0.10) 45%, transparent 82%); transform: translateX(-140%); animation: glassSheen 7s ease-in-out infinite; pointer-events: none; }
+}
+@keyframes glassSheen { 0%, 62% { transform: translateX(-140%); opacity: 0; } 72% { opacity: 1; } 96% { transform: translateX(300%); opacity: 0; } 100% { transform: translateX(300%); opacity: 0; } }
+
+.panel, .widget, .card { border-radius: 20px; background: color-mix(in srgb, var(--glass) 88%, transparent); border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 20px 60px rgba(0,0,0,0.38); }
+.widget { padding: 16px 18px; }
+.card { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 42%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 26px 70px rgba(0,0,0,0.5), 0 12px 44px color-mix(in srgb, var(--accent) 20%, transparent); }
+.btn { border-radius: 14px !important; font-weight: 750; letter-spacing: 0.01em; box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 10px 28px rgba(0,0,0,0.35) !important; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important; }
+.btn:hover { transform: translateY(-1px); }
+.search-area input { border-radius: 999px; padding: 15px 52px; background: color-mix(in srgb, var(--glass-strong) 84%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.13), 0 16px 44px rgba(0,0,0,0.4); border: 1px solid var(--border); }
+.game-bar { border-radius: 22px !important; border: 1px solid var(--border) !important; background: color-mix(in srgb, var(--glass-strong) 86%, transparent) !important; backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.13), 0 20px 60px rgba(0,0,0,0.45) !important; }
+#game-frame { border-radius: 22px; box-shadow: 0 0 0 1px var(--border), 0 30px 90px rgba(0,0,0,0.5), 0 0 110px color-mix(in srgb, var(--accent) 14%, transparent); }
+
+html[data-theme="liquid"] section#home { border-color: rgba(255,255,255,0.22); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.35), 0 34px 100px rgba(5,8,20,0.55); background: linear-gradient(158deg, rgba(238,244,255,0.14), rgba(18,24,40,0.55) 62%); }
+html[data-theme="liquid"] .panel, html[data-theme="liquid"] .card, html[data-theme="liquid"] .widget { border-color: rgba(255,255,255,0.20); background: rgba(238,244,255,0.09); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.20), inset 0 -1px 0 rgba(0,0,0,0.28), 0 22px 64px rgba(4,6,14,0.5); }
+
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; margin: 14px 0 4px; }
+.theme-swatch { text-align: left; padding: 11px; cursor: pointer; border-radius: 16px; border: 1px solid var(--border); background: color-mix(in srgb, var(--glass-strong) 82%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+.theme-swatch:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+.theme-swatch.active { border-color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 14px 40px color-mix(in srgb, var(--accent) 22%, transparent); }
+.theme-swatch-preview { display: block; height: 44px; border-radius: 10px; background: var(--sw); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4); margin-bottom: 10px; }
+.theme-swatch-name { display: block; font-weight: 800; letter-spacing: -0.01em; color: var(--text); font-size: 0.86rem; }
+.theme-swatch-tag { display: block; margin-top: 4px; font-size: 0.66rem; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.theme-label { margin: 16px 0 10px; font-size: 0.68rem; font-weight: 850; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.bg-chips { display: flex; gap: 9px; flex-wrap: wrap; }
+.bg-chip { border-radius: 999px; padding: 10px 18px; font-weight: 750; letter-spacing: 0.04em; cursor: pointer; border: 1px solid var(--border); background: color-mix(in srgb, var(--glass-strong) 82%, transparent); color: var(--muted); transition: all 0.18s ease; }
+.bg-chip:hover { color: var(--text); border-color: var(--border-strong); transform: translateY(-2px); }
+.bg-chip.active { background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent-2) 12%, transparent)); border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--text); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 12px 34px color-mix(in srgb, var(--accent) 20%, transparent); }
+
+#bg-canvas::before { background: radial-gradient(circle at center, color-mix(in srgb, var(--accent) 34%, transparent), transparent 62%); }
+#bg-canvas::after { background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 62%); }
+html[data-bg="grid"] body { background: var(--bg); }
+html[data-bg="grid"] #bg-canvas::before, html[data-bg="grid"] #bg-canvas::after { display: none; }
+html[data-bg="grid"] #bg-canvas { background-color: var(--bg-deep); background-image: linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px); background-size: 46px 46px; -webkit-mask-image: radial-gradient(ellipse 92% 78% at 50% 30%, black 32%, transparent 82%); mask-image: radial-gradient(ellipse 92% 78% at 50% 30%, black 32%, transparent 82%); }
+html[data-bg="stars"] body { background: var(--bg-deep); }
+html[data-bg="stars"] #bg-canvas::before, html[data-bg="stars"] #bg-canvas::after { display: none; }
+html[data-bg="stars"] #bg-canvas { background-color: var(--bg-deep); background-image: radial-gradient(1.8px 1.8px at 24% 30%, rgba(255,255,255,0.95) 45%, transparent 50%), radial-gradient(1.4px 1.4px at 72% 62%, rgba(196,226,255,0.9) 45%, transparent 50%), radial-gradient(1.2px 1.2px at 40% 80%, rgba(255,255,255,0.75) 45%, transparent 50%); background-size: 340px 250px, 230px 180px, 170px 150px; }
+html[data-bg="nebula"] #bg-canvas::before { opacity: 0.75; animation-duration: 44s; background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-2) 36%, transparent), transparent 62%); }
+html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52s; background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-3) 32%, transparent), transparent 62%); }
+@media (max-width: 900px) { .theme-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+
     </style>
 </head>
 <body>
@@ -1176,6 +1412,40 @@
         </div>
     </div>
 
+    <!-- Offline Packager Modal -->
+    <div id="offline-modal" role="dialog" aria-modal="true" aria-label="Offline game packager">
+        <div class="offline-panel">
+            <div class="section-heading-row" style="margin-bottom: 12px">
+                <h3 style="margin: 0; display: flex; align-items: center; gap: 10px">⬇ Offline Packager</h3>
+                <button type="button" class="text-button" onclick="closeOfflineModal()">Close ✕</button>
+            </div>
+            <p class="section-subtitle" style="margin-bottom: 14px; font-size: 0.84rem">Package the current game as a self-contained, offline-ready file you can download and play with no connection.</p>
+            <div id="offline-current-game" class="offline-current-game">
+                <span class="offline-game-icon">🎮</span>
+                <div style="min-width: 0">
+                    <div id="offline-game-name" style="font-weight: 800; font-size: 0.95rem">—</div>
+                    <div id="offline-game-url" style="color: var(--muted); font-size: 0.74rem; overflow-wrap: anywhere">—</div>
+                </div>
+            </div>
+            <div class="offline-stats" id="offline-stats">
+                <div class="offline-stat"><span class="offline-stat-label">Game document</span><span id="offline-doc-status" class="offline-stat-value">—</span></div>
+                <div class="offline-stat"><span class="offline-stat-label">Assets cached</span><span id="offline-assets-status" class="offline-stat-value">—</span></div>
+                <div class="offline-stat"><span class="offline-stat-label">Cache size</span><span id="offline-bytes-status" class="offline-stat-value">—</span></div>
+                <div class="offline-stat"><span class="offline-stat-label">Saved copies</span><span id="offline-copies-status" class="offline-stat-value">—</span></div>
+            </div>
+            <div class="offline-progress" aria-hidden="true">
+                <div id="offline-progress-bar" style="width: 0%"></div>
+            </div>
+            <div id="offline-status-msg" class="offline-status-msg">Ready to package. Play the game first so Launchpad can cache its source.</div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+                <button type="button" class="btn btn-primary" onclick="downloadOfflinePackage()">⬇ Download source package</button>
+                <button type="button" class="btn" onclick="playOfflineCopy()">▶ Play saved copy offline</button>
+                <button type="button" class="btn" id="offline-clear-btn" style="display: none; border-color: rgba(255,126,142,0.4); color: var(--danger)" onclick="clearOfflineCache()">Clear offline data</button>
+            </div>
+            <p class="offline-hint">Tip: the downloaded file is self-contained — open it anywhere, online or off. Games that stream remote code at runtime may still need a connection.</p>
+        </div>
+    </div>
+
     <button type="button" class="floating-action" onclick="toggleQuickMenu()" aria-label="Open command palette" title="Command Palette (Ctrl+K)">+</button>
 
     <!-- Fullscreen Game Player -->
@@ -1185,11 +1455,20 @@
             <div style="font-size: 0.8rem; letter-spacing: 2px; font-weight: 600">BOOTING ENGINE...</div>
         </div>
         <div class="game-bar">
-            <div style="display: flex; flex-direction: column">
-                <div id="active-game-name">Experience</div>
-                <div id="game-status-text">LAUNCHPAD PROXY: ACTIVE</div>
+            <div style="display: flex; align-items: center; gap: 14px; min-width: 0">
+                <div class="game-chip" id="offline-pill" title="Offline availability of this game">
+                    <span class="pill-dot"></span><span id="offline-pill-text">OFFLINE: CHECKING…</span>
+                </div>
+                <div style="display: flex; flex-direction: column; min-width: 0">
+                    <div id="active-game-name">Experience</div>
+                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+                        <span id="game-status-text">LAUNCHPAD PROXY: ACTIVE</span>
+                        <span id="game-session-timer" class="game-session-timer">⏱ SESSION 00:00</span>
+                    </div>
+                </div>
             </div>
             <div class="game-controls">
+                <button type="button" class="game-btn game-btn-download" title="Package this game offline and download the source code" onclick="openOfflineModal()">⬇ Download</button>
                 <button type="button" class="game-btn" title="Reload game" onclick="reloadGame()">⟳ Reload</button>
                 <button type="button" class="game-btn" title="Fullscreen" onclick="toggleFullscreen()">⛶ Fullscreen</button>
                 <button type="button" class="game-btn" title="Toggle theater width" onclick="toggleTheaterSize()">↔ Wide</button>
@@ -1317,6 +1596,15 @@
                 <div class="widget-label">Games Launched</div>
                 <div class="widget-val" id="launch-count-home">0</div>
             </div>
+        </div>
+
+        <div class="offline-library-card" id="offline-home">
+            <div class="offline-library-head">
+                <p class="eyebrow" style="margin: 0">OFFLINE LIBRARY</p>
+                <span class="offline-home-count" id="offline-home-count">0 saved copies</span>
+            </div>
+            <ul class="offline-home-list" id="offline-home-list"></ul>
+            <p class="empty-note" id="offline-home-empty">No saved copies yet — download a game offline copy from the game player and it’ll show up here.</p>
         </div>
 
         <div class="home-continue">
@@ -1718,6 +2006,26 @@
                 <button type="button" class="btn" onclick="toggleScanlines()">CRT Scanlines</button>
                 <button type="button" class="btn" onclick="toggleGlitch()">Glitch Mode</button>
                 <button type="button" class="btn" onclick="toggleMatrix()">Matrix Rain</button>
+            </div>
+        </div>
+
+        <div class="panel panel-appearance">
+            <h3>Appearance & Themes</h3>
+            <p class="section-subtitle" style="margin-bottom: 14px; font-size: 0.84rem">Real-time liquid glass surfaces, six selectable themes, and four background engines — applied instantly, saved automatically.</p>
+            <div class="theme-grid" role="radiogroup" aria-label="Theme picker">
+                <button type="button" class="theme-swatch active" data-theme-btn="liquid" onclick="applyTheme('liquid')" style="--sw:linear-gradient(135deg,#8be9ff 0%,#c4b5fd 55%,#f9a8d4 100%)"><span class="theme-swatch-preview"></span><span class="theme-swatch-name">Liquid Glass</span><span class="theme-swatch-tag">frosted · default</span></button>
+                <button type="button" class="theme-swatch" data-theme-btn="aurora" onclick="applyTheme('aurora')" style="--sw:linear-gradient(135deg,#c1ff5a 0%,#8ef9c3 60%,#7cc4ff 100%)"><span class="theme-swatch-preview"></span><span class="theme-swatch-name">Aurora</span><span class="theme-swatch-tag">lime & mint · classic</span></button>
+                <button type="button" class="theme-swatch" data-theme-btn="ember" onclick="applyTheme('ember')" style="--sw:linear-gradient(135deg,#ff9f5a 0%,#ff7e67 55%,#ffd166 100%)"><span class="theme-swatch-preview"></span><span class="theme-swatch-name">Ember</span><span class="theme-swatch-tag">amber heat · warm</span></button>
+                <button type="button" class="theme-swatch" data-theme-btn="ocean" onclick="applyTheme('ocean')" style="--sw:linear-gradient(135deg,#22d3ee 0%,#38bdf8 55%,#6ee7b7 100%)"><span class="theme-swatch-preview"></span><span class="theme-swatch-name">Ocean</span><span class="theme-swatch-tag">deep blue · calm</span></button>
+                <button type="button" class="theme-swatch" data-theme-btn="orchid" onclick="applyTheme('orchid')" style="--sw:linear-gradient(135deg,#f472b6 0%,#a78bfa 55%,#22d3ee 100%)"><span class="theme-swatch-preview"></span><span class="theme-swatch-name">Orchid</span><span class="theme-swatch-tag">neon violet · bold</span></button>
+                <button type="button" class="theme-swatch" data-theme-btn="carbon" onclick="applyTheme('carbon')" style="--sw:linear-gradient(135deg,#e8eef2 0%,#94a3b8 55%,#475569 100%)"><span class="theme-swatch-preview"></span><span class="theme-swatch-name">Carbon</span><span class="theme-swatch-tag">monochrome · minimal</span></button>
+            </div>
+            <p class="theme-label">Background engine</p>
+            <div class="bg-chips" role="radiogroup" aria-label="Background picker">
+                <button type="button" class="bg-chip active" data-bg-btn="aurora" onclick="setBackground('aurora')">Aurora</button>
+                <button type="button" class="bg-chip" data-bg-btn="grid" onclick="setBackground('grid')">Grid</button>
+                <button type="button" class="bg-chip" data-bg-btn="stars" onclick="setBackground('stars')">Stars</button>
+                <button type="button" class="bg-chip" data-bg-btn="nebula" onclick="setBackground('nebula')">Nebula</button>
             </div>
         </div>
 
@@ -2212,6 +2520,48 @@
         }
         function resetAccent() { setAccent('#c1ff5a'); showToast('Accent color reset.'); }
 
+        // =============================================
+        // THEME ENGINE — selectable themes + backgrounds
+        // =============================================
+        const THEMES = [
+            { id: 'liquid', name: 'Liquid Glass', tagline: 'frosted · default', preview: 'linear-gradient(135deg,#8be9ff 0%,#c4b5fd 55%,#f9a8d4 100%)',
+              vars: { '--bg': '#070a17', '--bg-deep': '#04060f', '--surface': 'rgba(236,241,255,0.10)', '--surface-raised': 'rgba(240,246,255,0.16)', '--surface-soft': 'rgba(230,238,255,0.05)', '--border': 'rgba(255,255,255,0.18)', '--border-strong': 'rgba(139,233,255,0.45)', '--text': '#f4f7ff', '--muted': '#a8b3cf', '--accent': '#8be9ff', '--accent-strong': '#d6f4ff', '--accent-soft': 'rgba(139,233,255,0.16)', '--success': '#6ee7b7', '--warning': '#fcd34d', '--danger': '#fb7185', '--accent-2': '#c4b5fd', '--accent-3': '#f9a8d4', '--violet': '#c4b5fd', '--glass': 'rgba(235,243,255,0.10)', '--glass-strong': 'rgba(235,243,255,0.16)', '--glow-accent': '0 0 0 1px rgba(139,233,255,0.35), 0 12px 44px rgba(139,233,255,0.22)', '--radius': '18px', '--radius-sm': '13px', '--shadow': '0 20px 60px rgba(2,4,10,0.55)' } },
+            { id: 'aurora', name: 'Aurora', tagline: 'lime & mint · classic', preview: 'linear-gradient(135deg,#c1ff5a 0%,#8ef9c3 60%,#7cc4ff 100%)',
+              vars: { '--bg': '#070b10', '--bg-deep': '#04070b', '--surface': 'rgba(17,25,35,0.78)', '--surface-raised': '#16202c', '--surface-soft': '#0c131c', '--border': 'rgba(164,191,209,0.14)', '--border-strong': 'rgba(193,255,90,0.36)', '--text': '#f2f7fa', '--muted': '#8fa1b1', '--accent': '#c1ff5a', '--accent-strong': '#e9ffb0', '--accent-soft': 'rgba(193,255,90,0.13)', '--success': '#7ef0bc', '--warning': '#ffcc70', '--danger': '#ff7e8e', '--accent-2': '#8ef9c3', '--accent-3': '#7cc4ff', '--violet': '#b69cff', '--glass': 'rgba(17,25,35,0.72)', '--glass-strong': 'rgba(19,29,40,0.85)', '--glow-accent': '0 0 0 1px rgba(193,255,90,0.28), 0 10px 40px rgba(193,255,90,0.16)', '--radius': '16px', '--radius-sm': '11px', '--shadow': '0 18px 48px rgba(0,0,0,0.28)' } },
+            { id: 'ember', name: 'Ember', tagline: 'amber heat · warm', preview: 'linear-gradient(135deg,#ff9f5a 0%,#ff7e67 55%,#ffd166 100%)',
+              vars: { '--bg': '#160b06', '--bg-deep': '#0d0503', '--surface': 'rgba(60,36,24,0.72)', '--surface-raised': '#332014', '--surface-soft': '#21130c', '--border': 'rgba(255,190,140,0.16)', '--border-strong': 'rgba(255,159,90,0.42)', '--text': '#fff3e6', '--muted': '#c5a488', '--accent': '#ff9f5a', '--accent-strong': '#ffc59b', '--accent-soft': 'rgba(255,159,90,0.14)', '--success': '#86efac', '--warning': '#fbbf24', '--danger': '#fb7185', '--accent-2': '#ff7e67', '--accent-3': '#ffd166', '--violet': '#fda4af', '--glass': 'rgba(70,42,26,0.62)', '--glass-strong': 'rgba(84,50,30,0.78)', '--glow-accent': '0 0 0 1px rgba(255,159,90,0.35), 0 14px 44px rgba(255,159,90,0.2)', '--radius': '14px', '--radius-sm': '10px', '--shadow': '0 20px 60px rgba(10,3,1,0.5)' } },
+            { id: 'ocean', name: 'Ocean', tagline: 'deep blue · calm', preview: 'linear-gradient(135deg,#22d3ee 0%,#38bdf8 55%,#6ee7b7 100%)',
+              vars: { '--bg': '#040e18', '--bg-deep': '#02070f', '--surface': 'rgba(15,38,52,0.72)', '--surface-raised': '#12293a', '--surface-soft': '#0a1826', '--border': 'rgba(103,232,249,0.16)', '--border-strong': 'rgba(34,211,238,0.42)', '--text': '#e9f5ff', '--muted': '#8aa7bb', '--accent': '#22d3ee', '--accent-strong': '#b2ecf7', '--accent-soft': 'rgba(34,211,238,0.15)', '--success': '#4ade80', '--warning': '#facc15', '--danger': '#fb7185', '--accent-2': '#38bdf8', '--accent-3': '#6ee7b7', '--violet': '#a5b4fc', '--glass': 'rgba(19,48,64,0.62)', '--glass-strong': 'rgba(22,58,78,0.78)', '--glow-accent': '0 0 0 1px rgba(34,211,238,0.35), 0 14px 44px rgba(34,211,238,0.2)', '--radius': '15px', '--radius-sm': '11px', '--shadow': '0 20px 60px rgba(1,6,12,0.55)' } },
+            { id: 'orchid', name: 'Orchid', tagline: 'neon violet · bold', preview: 'linear-gradient(135deg,#f472b6 0%,#a78bfa 55%,#22d3ee 100%)',
+              vars: { '--bg': '#140722', '--bg-deep': '#0d0417', '--surface': 'rgba(45,23,62,0.72)', '--surface-raised': '#2b1739', '--surface-soft': '#1e1029', '--border': 'rgba(244,114,182,0.20)', '--border-strong': 'rgba(244,114,182,0.42)', '--text': '#fdf4ff', '--muted': '#c8aecb', '--accent': '#f472b6', '--accent-strong': '#fbcfe8', '--accent-soft': 'rgba(244,114,182,0.15)', '--success': '#4ade80', '--warning': '#fde047', '--danger': '#fb7185', '--accent-2': '#a78bfa', '--accent-3': '#22d3ee', '--violet': '#c084fc', '--glass': 'rgba(54,25,76,0.66)', '--glass-strong': 'rgba(64,30,88,0.8)', '--glow-accent': '0 0 0 1px rgba(244,114,182,0.4), 0 14px 44px rgba(244,114,182,0.24)', '--radius': '20px', '--radius-sm': '14px', '--shadow': '0 20px 60px rgba(6,2,12,0.55)' } },
+            { id: 'carbon', name: 'Carbon', tagline: 'monochrome · minimal', preview: 'linear-gradient(135deg,#e8eef2 0%,#94a3b8 55%,#475569 100%)',
+              vars: { '--bg': '#0a0c0d', '--bg-deep': '#060708', '--surface': 'rgba(26,29,32,0.78)', '--surface-raised': '#1b1e21', '--surface-soft': '#131517', '--border': 'rgba(255,255,255,0.11)', '--border-strong': 'rgba(232,238,242,0.4)', '--text': '#eef3f6', '--muted': '#8a949c', '--accent': '#e8eef2', '--accent-strong': '#ffffff', '--accent-soft': 'rgba(232,238,242,0.13)', '--success': '#4ade80', '--warning': '#fcd34d', '--danger': '#fb7185', '--accent-2': '#94a3b8', '--accent-3': '#cbd5e1', '--violet': '#94a3b8', '--glass': 'rgba(24,26,28,0.72)', '--glass-strong': 'rgba(29,31,34,0.86)', '--glow-accent': '0 0 0 1px rgba(255,255,255,0.25), 0 12px 36px rgba(0,0,0,0.5)', '--radius': '9px', '--radius-sm': '6px', '--shadow': '0 18px 50px rgba(0,0,0,0.55)' } }
+        ];
+        const BACKGROUND_MODES = ['aurora', 'grid', 'stars', 'nebula'];
+
+        function applyTheme(id, persist = true) {
+            const t = THEMES.find(x => x.id === id);
+            if (!t) return;
+            document.documentElement.setAttribute('data-theme', t.id);
+            for (const [k, v] of Object.entries(t.vars)) document.documentElement.style.setProperty(k, v);
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', t.vars['--bg'] || '#070b10');
+            if (persist) safeWrite('hubTheme', t.id);
+            syncAppearanceUI();
+        }
+        function setBackground(mode, persist = true) {
+            if (!BACKGROUND_MODES.includes(mode)) return;
+            document.documentElement.setAttribute('data-bg', mode);
+            if (persist) safeWrite('hubBg', mode);
+            syncAppearanceUI();
+        }
+        function syncAppearanceUI() {
+            const theme = document.documentElement.getAttribute('data-theme') || 'liquid';
+            const bg = document.documentElement.getAttribute('data-bg') || 'aurora';
+            document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.getAttribute('data-theme-btn') === theme));
+            document.querySelectorAll('[data-bg-btn]').forEach(b => b.classList.toggle('active', b.getAttribute('data-bg-btn') === bg));
+        }
+
         // ==========================================
         // about:blank CLOAKING & TAB DISGUISE ENGINE
         // ==========================================
@@ -2497,6 +2847,9 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
             currentGameUrl = url;
             currentGameName = name || 'Experience';
             recordGameLaunch(url, currentGameName);
+            lastProbeOk = false; lastProbeSource = '';
+            setPill('OFFLINE: CHECKING…');
+            stopSessionTimer();
 
             $('active-game-name').textContent = currentGameName;
             $('game-status-text').textContent = 'LOADING EXPERIENCE…';
@@ -2523,6 +2876,9 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
 
         function reloadGame() {
             if (!currentGameUrl) return;
+            stopSessionTimer();
+            lastProbeOk = false; lastProbeSource = '';
+            setPill('OFFLINE: CHECKING…');
             clearTimeout(gameLoadTimeout);
             $('game-loader').style.display = 'flex';
             $('game-status-text').textContent = 'RELOADING…';
@@ -2563,6 +2919,7 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
             const theater = $('game-view');
             if (!theater.classList.contains('active')) return;
             theater.classList.remove('active');
+            stopSessionTimer();
             clearTimeout(gameLoadTimeout);
             $('game-loader').style.display = 'none';
             $('game-frame').src = 'about:blank';
@@ -3517,6 +3874,190 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
         window.addEventListener('online', updateNetworkStatus);
         window.addEventListener('offline', updateNetworkStatus);
 
+        // =========== OFFLINE PACKAGER (download source code / play offline) ===========
+        const offlineStore = {
+            key: 'launchpad-offline-library',
+            read() { try { const v = JSON.parse(localStorage.getItem(this.key) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; } },
+            write(list) { try { localStorage.setItem(this.key, JSON.stringify(list.slice(0, 25))); } catch {} },
+            add(item) { const list = this.read().filter(x => x.url !== item.url); list.unshift(item); this.write(list); },
+            clear() { try { localStorage.removeItem(this.key); } catch {} }
+        };
+
+        let sessionStartTime = null;
+        let sessionTimerHandle = 0;
+        let lastProbeOk = false;
+        let lastProbeSource = '';
+
+        function fmtDuration(ms) {
+            const s = Math.max(0, Math.floor(ms / 1000));
+            const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+            if (h > 0) return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+            return `${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+        }
+
+        function startSessionTimer() {
+            stopSessionTimer();
+            sessionStartTime = Date.now();
+            const el = $('game-session-timer'); if (el) el.textContent = '⏱ SESSION 00:00';
+            sessionTimerHandle = setInterval(() => {
+                const t = $('game-session-timer');
+                if (t && sessionStartTime) t.textContent = `⏱ SESSION ${fmtDuration(Date.now() - sessionStartTime)}`;
+            }, 500);
+        }
+        function stopSessionTimer() {
+            if (sessionTimerHandle) clearInterval(sessionTimerHandle);
+            sessionTimerHandle = 0;
+            const el = $('game-session-timer'); if (el) el.textContent = '⏱ SESSION 00:00';
+        }
+
+        function setPill(text, ready) {
+            const pill = $('offline-pill'); const txt = $('offline-pill-text');
+            if (txt) txt.textContent = text;
+            if (pill) pill.classList.toggle('ready', !!ready);
+        }
+
+        async function probeOfflineCacheable() {
+            const url = currentGameUrl; if (!url) return false;
+            setPill('OFFLINE: CHECKING…');
+            const ctrl = new AbortController();
+            const to = setTimeout(() => ctrl.abort(), 9000);
+            try {
+                const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl.signal });
+                clearTimeout(to);
+                const ct = res.headers.get('content-type') || '';
+                if (res.ok && (ct.includes('html') || ct.includes('text/plain') || ct.includes('application/json'))) {
+                    const src = await res.text().catch(() => '');
+                    lastProbeOk = true; lastProbeSource = src;
+                    setPill('OFFLINE: CACHEABLE ✓', true);
+                    return true;
+                }
+                lastProbeOk = false; lastProbeSource = '';
+                setPill('OFFLINE: NOT CACHED');
+                return false;
+            } catch {
+                clearTimeout(to);
+                lastProbeOk = false; lastProbeSource = '';
+                setPill('OFFLINE: NOT CACHEABLE');
+                return false;
+            }
+        }
+
+        const gameFrameEl = $('game-frame');
+        if (gameFrameEl) {
+            gameFrameEl.addEventListener('load', () => {
+                if (!$('game-view').classList.contains('active') || !currentGameUrl) return;
+                startSessionTimer();
+                probeOfflineCacheable();
+            }, true);
+        }
+
+        // Best-effort service worker: caches same/cross-origin GET responses so play can continue offline.
+        async function registerOfflineWorker() {
+            try {
+                if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
+                const swCode = 'self.addEventListener(\'fetch\', e => {\n' +
+                    'if (e.request.method !== \'GET\') return;\n' +
+                    'const url = new URL(e.request.url); if (url.protocol === \'blob:\' || url.protocol === \'data:\') return;\n' +
+                    'e.respondWith((async () => { try { const hit = await caches.match(e.request); if (hit) return hit; const res = await fetch(e.request); if (res && (res.ok || res.type === \'opaque\')) { try { const c = await caches.open(\'launchpad-offline-cache\'); await c.put(e.request, res.clone()); } catch {} } return res; } catch (err) { const hit = await caches.match(e.request).catch(() => undefined); if (hit) return hit; throw err; } })());\n' +
+                    '});';
+                const blobUrl = URL.createObjectURL(new Blob([swCode], { type: 'text/javascript' }));
+                await navigator.serviceWorker.register(blobUrl, { scope: location.pathname || '/' });
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+            } catch {}
+        }
+        if (location.protocol !== 'file:') registerOfflineWorker();
+
+        function escapeHtml(s) { return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+        function buildOfflinePackage(overrideName, overrideUrl, srcOverride) {
+            const name = overrideName || currentGameName || 'Experience';
+            const url = overrideUrl || currentGameUrl;
+            const src = typeof srcOverride === 'string' ? srcOverride : (overrideUrl && overrideUrl !== currentGameUrl ? '' : lastProbeSource);
+            const cacheable = !!src && typeof src === 'string' && src.length > 0;
+            const statusText = cacheable ? 'YES — captured source is embedded in the page below (view-source for the raw code)' : 'NO — the live game could not be fully captured from here (cross-origin restrictions). The live URL is embedded so you can keep it fresh online; self-contained offline play needs the game on your own domain or a CORS-enabled host';
+            const sourceBlock = cacheable ? `<section class="src"><h3>Game source code (first 200KB)</h3><pre>${escapeHtml(src.slice(0, 200000))}${src.length > 200000 ? '\n… truncated …' : ''}</pre></section>` : `<section class="src"><h3>Game source code</h3><p>The live game could not be captured for a fully self-contained offline copy. Open the player below with an active connection, or host this game on your own domain (CORS-enabled) to enable full offline capture.</p></section>`;
+            return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${escapeHtml(name)} — Launchpad Offline Copy</title>\n<style>\n  * { box-sizing: border-box; }\n  body { margin: 0; background: #05070b; color: #e7f2ef; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }\n  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:12px 14px; background: rgba(8,13,18,.96); border-bottom:1px solid rgba(164,191,209,.16); position: sticky; top:0; z-index:10; }\n  .bar h1 { font-size:0.95rem; margin:0; letter-spacing:0.08em; text-transform:uppercase; flex:1; min-width: 160px; }\n  .btn { border:1px solid rgba(164,191,209,.25); background:#101820; color:#cfe0d9; border-radius:12px; padding:8px 14px; cursor:pointer; font-size:0.8rem; font-weight:700; text-decoration:none; }\n  .btn:hover { border-color:#7ef0bc; color:#eafff3; box-shadow:0 0 18px rgba(126,240,188,.25); }\n  iframe { width:100%; height: calc(100vh - 96px); border:0; display:block; background:#000; }\n  .meta { padding:14px 18px 6px; color:#9db4bd; font-size:0.72rem; line-height:1.7; }\n  .src { padding:14px 18px 22px; max-height:50vh; overflow:auto; border-top:1px solid rgba(164,191,209,.16); background:#080d12; }\n  .src h3 { margin:0 0 10px; font-size:0.75rem; letter-spacing:0.14em; text-transform:uppercase; color:#7ef0bc; }\n  .src p { margin:0; font-size:0.8rem; color:#9db4bd; line-height:1.6; }\n  pre { white-space:pre-wrap; word-break:break-all; font-family:ui-monospace,monospace; font-size:0.72rem; color:#c7e8dd; margin:0; padding:10px; border-radius:8px; background:rgba(4,7,11,.75); }\n</style>\n</head>\n<body>\n  <div class="bar">\n    <h1>🎮 ${escapeHtml(name)} — Offline Copy</h1>\n    <a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">↗ Live source</a>\n    <button class="btn" id="fs-btn">⛶ Fullscreen player</button>\n  </div>\n  <iframe id="game-frame" src="${escapeHtml(url)}" allowfullscreen referrerpolicy="no-referrer" title="${escapeHtml(name)}"></iframe>\n  <div class="meta">\n    <strong>How to play offline:</strong> this file is self-contained for the launcher shell. The embedded game loads from its live source (${escapeHtml(url)}) and needs an active connection for remote assets unless it was captured above. Offline cacheability of this copy: <strong style="color:#7ef0bc">${statusText}</strong>.\n  </div>\n  ${sourceBlock}\n  <script>document.getElementById('fs-btn').addEventListener('click', () => { const f = document.getElementById('game-frame'); const req = f.requestFullscreen || f.webkitRequestFullscreen; if (req) req.call(f).catch(() => {}); });<\/script>\n</body>\n</html>`;
+        }
+
+        function openOfflineModal() {
+            const m = $('offline-modal'); if (!m) return;
+            $('offline-game-name').textContent = currentGameName || '—';
+            $('offline-game-url').textContent = currentGameUrl || '—';
+            const count = offlineStore.read().length;
+            $('offline-copies-status').textContent = String(count);
+            $('offline-doc-status').textContent = lastProbeOk ? 'Captured ✓' : (currentGameUrl ? 'Not captured yet — open the game first' : '—');
+            $('offline-assets-status').textContent = lastProbeOk ? 'Included in package' : 'Live URL embedded';
+            $('offline-bytes-status').textContent = lastProbeOk && lastProbeSource ? `${Math.round(lastProbeSource.length / 1024)} KB captured` : (currentGameUrl ? 'Live source only' : '—');
+            $('offline-progress-bar').style.width = '0%';
+            const st = $('offline-status-msg'); if (st) st.textContent = currentGameUrl ? 'Ready to package — click Download source package.' : 'Open a game first, then try the packager.';
+            $('offline-clear-btn').style.display = count > 0 ? '' : 'none';
+            m.classList.add('active');
+        }
+        function closeOfflineModal() { const m = $('offline-modal'); if (m) m.classList.remove('active'); }
+
+        function renderOfflineHome() {
+            const list = offlineStore.read();
+            const countEl = $('offline-home-count'), ul = $('offline-home-list'), empty = $('offline-home-empty');
+            if (!ul || !countEl) return;
+            countEl.textContent = `${list.length} saved copy${list.length === 1 ? '' : 'es'}`;
+            if (empty) empty.style.display = list.length === 0 ? '' : 'none';
+            ul.innerHTML = list.map(item => `<li class="offline-home-item"><div class="oi-name">${escapeHtml(item.name)}</div><div class="oi-meta">${item.size ? Math.round(item.size / 1024) + ' KB' : ''} · saved ${new Date(item.savedAt).toLocaleDateString()}</div><div class="offline-home-actions"><button type="button" class="btn offline-mini-btn" onclick="openSavedCopy('${item.id}')">▶ Offline copy</button></div></li>`).join('');
+        }
+
+        function downloadBlob(content, filename) {
+            const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        }
+
+        async function downloadOfflinePackage() {
+            if (!currentGameUrl) { showToast('Open a game first, then package it.'); return; }
+            const bar = $('offline-progress-bar'); if (bar) bar.style.width = '12%';
+            const msg = $('offline-status-msg'); if (msg) msg.textContent = 'Checking the live source…';
+            await probeOfflineCacheable();
+            if (bar) bar.style.width = '62%';
+            const pkg = buildOfflinePackage();
+            const filename = `offline-${(currentGameName || 'game').replace(/[^\w-]+/g,'_')}.html`;
+            downloadBlob(pkg, filename);
+            const item = { id: 'offline-' + Date.now(), name: currentGameName || 'Experience', url: currentGameUrl, savedAt: new Date().toISOString(), size: pkg.length };
+            offlineStore.add(item);
+            renderOfflineHome();
+            if (bar) bar.style.width = '100%';
+            if (msg) msg.textContent = lastProbeOk ? 'Package downloaded ✓ — source code embedded inside, play offline.' : 'Package downloaded ✓ — live game URL embedded; this game cannot be fully self-contained from here (cross-origin). Open it online to keep assets fresh.';
+            showToast('Offline package downloaded.');
+        }
+
+        function openSavedCopy(id) {
+            const item = offlineStore.read().find(x => x.id === id);
+            if (!item) { showToast('Saved copy not found.'); return; }
+            const srcOverride = '';
+            const pkg = buildOfflinePackage(item.name, item.url, srcOverride);
+            const tab = window.open(URL.createObjectURL(new Blob([pkg], { type: 'text/html;charset=utf-8' })), '_blank');
+            if (!tab) showToast('Popup blocked — allow popups to open the offline copy.');
+            else showToast(`Opening offline copy for ${item.name}…`);
+        }
+
+        function playOfflineCopy() {
+            const list = offlineStore.read();
+            if (list.length === 0) { showToast('No saved copies yet — download one first.'); return; }
+            openSavedCopy(list[0].id);
+        }
+
+        function clearOfflineCache() {
+            offlineStore.clear();
+            lastProbeOk = false; lastProbeSource = '';
+            renderOfflineHome();
+            if ($('offline-copies-status')) $('offline-copies-status').textContent = '0';
+            if ($('offline-clear-btn')) $('offline-clear-btn').style.display = 'none';
+            setPill(currentGameUrl ? 'OFFLINE: NOT CACHED' : 'OFFLINE: CHECKING…');
+            showToast('Offline library cleared.');
+        }
+
+        renderOfflineHome();
+
         // Expose Public API for Inline Handlers
         Object.assign(window, {
             toggleMemeMode, toggleMatrix, updateFX, toggleScanlines, toggleGlitch, togglePerfMode,
@@ -3533,10 +4074,14 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
             playRandomGame, copyCurrentGameLink, createLocalProfile, renameLocalProfile,
             deleteLocalProfile, exportLocalData, importLocalData, clearLocalData,
             filterGameLibrary, sortGameLibrary, resetLibraryFilters, setAccent, resetAccent,
-            runDiagnostics, copyDiagnostics
+            runDiagnostics, copyDiagnostics,
+            openOfflineModal, closeOfflineModal, renderOfflineHome, downloadOfflinePackage, playOfflineCopy, clearOfflineCache, openSavedCopy,
+            applyTheme, setBackground
         });
 
         // Boot Sequence
+        applyTheme(safeRead('hubTheme', 'liquid') || 'liquid', false);
+        setBackground(safeRead('hubBg', 'aurora') || 'aurora', false);
         document.documentElement.style.setProperty('--surface-tone', `${fxConfig.tone}%`);
         setAccent(typeof savedAccent === 'string' && /^#[0-9a-f]{6}$/i.test(savedAccent) ? savedAccent : '#c1ff5a', false);
         if (savedCloak?.title) mask(savedCloak.title, savedCloak.icon, false);
