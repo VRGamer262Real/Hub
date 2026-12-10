@@ -1371,6 +1371,52 @@ html[data-bg="nebula"] #bg-canvas::before { opacity: 0.75; animation-duration: 4
 html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52s; background: radial-gradient(circle at center, color-mix(in srgb, var(--accent-3) 32%, transparent), transparent 62%); }
 @media (max-width: 900px) { .theme-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
 
+        /* ---- Music DB panel ---- */
+        .music-db { position: relative; border: 1px solid var(--border); border-radius: 22px; background: linear-gradient(165deg, color-mix(in srgb, var(--glass) 94%, transparent), color-mix(in srgb, var(--bg-deep) 82%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.32), 0 24px 60px rgba(0, 0, 0, 0.38); padding: clamp(18px, 2.4vw, 26px); margin-bottom: 20px; overflow: hidden; }
+        .music-db::before { content: ''; position: absolute; top: 0; left: -55%; width: 42%; height: 100%; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.07) 45%, transparent 82%); transform: translateX(-140%) skewX(-12deg); animation: glassSheen 8s ease-in-out infinite; pointer-events: none; }
+        .music-db > * { position: relative; z-index: 1; }
+        .music-db-hint { display: block; font-size: 0.76rem; color: var(--muted); letter-spacing: 0.02em; text-align: right; margin-top: 4px; }
+        .music-db-search { display: flex; gap: 10px; align-items: center; margin: 14px 0 12px; position: relative; z-index: 1; }
+        #musicSearchInput { flex: 1; min-width: 0; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-deep) 84%, transparent); color: var(--text); border-radius: 999px; padding: 12px 18px; font-size: 0.95rem; letter-spacing: 0.01em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+        #musicSearchInput::placeholder { color: var(--muted); opacity: 0.85; letter-spacing: 0.02em; }
+        #musicSearchInput:focus { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+        #musicSearchBtn { border-radius: 999px; padding: 12px 20px; white-space: nowrap; }
+        .music-db-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 2px 0 14px; position: relative; z-index: 1; }
+        .music-db-chips .chip { border: 1px solid var(--border); background: color-mix(in srgb, var(--surface-soft) 85%, transparent); color: var(--muted); border-radius: 999px; padding: 7px 15px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; cursor: pointer; transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease; }
+        .music-db-chips .chip:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 18%, transparent); }
+        .music-db-chips .chip.active { background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent-2) 14%, transparent)); border-color: color-mix(in srgb, var(--accent) 58%, transparent); color: var(--text); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 26px color-mix(in srgb, var(--accent) 20%, transparent); }
+        .music-db-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; max-height: 430px; overflow-y: auto; position: relative; z-index: 1; scrollbar-width: thin; }
+        .music-db-results::-webkit-scrollbar { width: 8px; }
+        .music-db-results::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--border) 60%, transparent); border-radius: 8px; }
+        .music-row { display: grid; grid-template-columns: 42px 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--glass) 58%, transparent); cursor: pointer; transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease; }
+        .music-row:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 42%, transparent); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+        .music-row.playing { border-color: color-mix(in srgb, var(--accent) 62%, transparent); background: linear-gradient(118deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--glass) 72%, transparent)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 34px color-mix(in srgb, var(--accent) 20%, transparent); }
+        .music-play { width: 42px; height: 42px; flex: none; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-deep) 62%, transparent); color: var(--text); font-size: 0.95rem; cursor: pointer; display: grid; place-items: center; transition: all 0.2s ease; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+        .music-play:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px color-mix(in srgb, var(--accent) 24%, transparent); color: var(--accent); }
+        .music-row.playing .music-play { border-color: color-mix(in srgb, var(--accent) 62%, transparent); background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 34%, transparent), color-mix(in srgb, var(--bg-deep) 60%, transparent)); color: var(--accent); }
+        .music-art { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; background: color-mix(in srgb, var(--bg-deep) 80%, transparent); border: 1px solid var(--border); }
+        .music-row.playing .music-art { animation: musicArtPulse 2.4s ease-in-out infinite; }
+        @keyframes musicArtPulse { 0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 42%, transparent), 0 0 14px color-mix(in srgb, var(--accent) 34%, transparent); } 50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 72%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 48%, transparent); } }
+        .music-meta { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .music-title { font-size: 0.92rem; font-weight: 760; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .music-sub { font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0.01em; }
+        .music-badge { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 5px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); color: var(--muted); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; vertical-align: middle; }
+        .music-dur { font-size: 0.78rem; font-weight: 700; color: var(--muted); background: color-mix(in srgb, var(--bg-deep) 66%, transparent); border: 1px solid var(--border); padding: 4px 9px; border-radius: 999px; white-space: nowrap; letter-spacing: 0.03em; }
+        .music-right { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+        .music-itunes { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 0.72rem; text-decoration: none; transition: all 0.18s ease; vertical-align: middle; margin-left: 6px; }
+        .music-itunes:hover { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+        .music-hint { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 96px; border: 1px dashed color-mix(in srgb, var(--border) 80%, transparent); border-radius: 16px; color: var(--muted); font-size: 0.85rem; text-align: center; letter-spacing: 0.03em; padding: 18px; }
+        .music-db-status { margin: 12px 2px 0; min-height: 1.35em; font-size: 0.82rem; color: var(--muted); letter-spacing: 0.02em; }
+        .music-retry { border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); border-radius: 999px; padding: 4px 12px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.18s ease; }
+        .music-retry:hover { background: color-mix(in srgb, var(--accent) 24%, transparent); border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+        @media (max-width: 640px) {
+            .music-db-search { flex-wrap: wrap; }
+            #musicSearchBtn { width: 100%; }
+            .music-row { grid-template-columns: 40px 44px minmax(0, 1fr); gap: 9px; padding: 8px 10px; }
+            .music-right { display: none; }
+            .music-art { width: 44px; height: 44px; border-radius: 10px; }
+        }
+
     </style>
 </head>
 <body>
@@ -1661,32 +1707,36 @@ html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52
             <button type="button" class="btn" onclick="resetLibraryFilters()">Reset</button>
         </div>
         <ul class="grid" id="games-grid">
-            <li><div class="card" onclick="openGame('https://bitlife.cloudzyro.app/', 'BitLife')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4bQ2TRjXBQ1QNcZxHBRZDHANRADbUpxF1EcMX2o0ZOS5KhSqFq7sftjpl:https://play-lh.googleusercontent.com/OVgQx7M6lk9VcFZKIY_80siUOESLsu5gtwAKrjIruM097U-at161KrQ6Svxw3uPhY4EfKTGNrlpsd12k4TV6HA&s" alt="BitLife"><span class="card-text">BitLife</span></div></li>
             <li><div class="card" onclick="openGame('https://dirtbound.fr/', 'DirtBound')"><img loading="lazy" decoding="async" src="https://dirtbound.fr/images/og.jpg" alt="DirtBound"><span class="card-text">DirtBound</span></div></li>
-            <li><div class="card" onclick="openGame('https://dsim.cloudzyro.app/', 'DSIM')"><img loading="lazy" decoding="async" src="https://imgs.search.brave.com/gv06j7T0RYI-Pup7l2Q5--GtnDxa9af3_4Sbs5DbSi0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9naXRo/dWIuY29tL2dlbml1/czA0MTIvZHNpbS9y/YXcvbWFpbi9kc2lt/LWxvZ28ucG5n" alt="DSIM"><span class="card-text">DSIM</span></div></li>
-            <li><div class="card" onclick="openGame('https://polytrack.cloudzyro.app/', 'Polytrack')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq4z0oIn1dnrq__vTuC1IthPoyEBUIpJx2tw&s" alt="Polytrack"><span class="card-text">Polytrack</span></div></li>
+            <li><div class="card" onclick="openGame('https://polytrackmp.vrgamer262.workers.dev/', 'Polytrack')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSq4z0oIn1dnrq__vTuC1IthPoyEBUIpJx2tw&s" alt="Polytrack"><span class="card-text">Polytrack</span></div></li>
+            <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/SM64-PC-Port-WebGL/', 'Super Mario 64')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkoAQSTi9tlUnGXUqns2Ky01hBdj5o-Os8GDzym6yebpfjd8Imb5PJIQw:https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_7/SI_N64_SuperMario64.jpg&s=10" alt="Super Mario 64"><span class="card-text">Super Mario 64</span></div></li>
+            <li><div class="card" onclick="openGame('https://supaclicker.vrgamer262.workers.dev/', 'Supa Clicker')"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/VRGamer262Real/supaclicker.github.io/refs/heads/main/ButtonIcon.png" alt="Supa Clicker"><span class="card-text">Supa Clicker</span></div></li>
             <li><div class="card" onclick="openGame('https://supaclickerhacked.vrgamer262.workers.dev/', 'Supa Clicker (Hacked)')"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/VRGamer262Real/supaclicker.github.io/refs/heads/main/ButtonIcon.png" alt="Clicker (Hacked)"><span class="card-text">Clicker (Hacked)</span></div></li>
             <li><div class="card" onclick="openGame('https://tower-defense.vrgamer262.workers.dev/', 'Tower Defense')"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/VRGamer262Real/Hub/refs/heads/main/TD-Image.png" alt="Tower Defense"><span class="card-text">Tower Defense</span></div></li>
             <li><div class="card" onclick="openGame('https://towerdefensehacked.vrgamer262.workers.dev/', 'Tower Defense (Hacked)')"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/VRGamer262Real/Hub/refs/heads/main/TD-Image.png" alt="TD (Hacked)"><span class="card-text">TD (Hacked)</span></div></li>
-            <li><div class="card" onclick="openGame('https://hkwp.cloudzyro.app/', 'Hollow Knight')"><img loading="lazy" decoding="async" src="https://imgs.search.brave.com/AP2d71OIVoxMYfJpuTxoV0Kb9zwEDzdTizNilWhng4w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly80a3dh/bGxwYXBlcnMuY29t/L2ltYWdlcy93YWxs/cy90aHVtYnMvMjU0/MTguanBn" alt="Hollow Knight"><span class="card-text">Hollow Knight</span></div></li>
+            <li><div class="card" onclick="openGame('https://hollow-knight-js.vrgamer262.workers.dev/', 'Hollow Knight')"><img loading="lazy" decoding="async" src="https://imgs.search.brave.com/AP2d71OIVoxMYfJpuTxoV0Kb9zwEDzdTizNilWhng4w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly80a3dh/bGxwYXBlcnMuY29t/L2ltYWdlcy93YWxs/cy90aHVtYnMvMjU0/MTguanBn" alt="Hollow Knight"><span class="card-text">Hollow Knight</span></div></li>
             <li><div class="card" onclick="openGame('https://melodixxx.github.io/reunbozdo.github.io/', 'Block Blast')"><img loading="lazy" decoding="async" src="https://berkleyspectator.com/wp-content/uploads/2024/12/NBSXGdvkcUfCJaJZtxaCIS17GfvAcS22wKPDe34p.jpg" alt="Block Blast"><span class="card-text">Block Blast</span></div></li>
             <li><div class="card" onclick="openGame('https://simon.lc/tetr.js/', 'Tetris')"><img loading="lazy" decoding="async" src="https://play-lh.googleusercontent.com/w-lUGr-eaAwxLUl7OW5v7jLG-CE8H2Z75D6lkkm8Tro21ZLCk7fvVIjVM7ZG0u0ZLBws=w240-h480-rw" alt="Tetris"><span class="card-text">Tetris</span></div></li>
-            <li><div class="card" onclick="openGame('https://gdweb.cloudzyro.app/', 'Geometry Dash')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCd8DHW4zOb9QqjJ59t9FpV8LnEeKwIttiaw&s" alt="Geometry Dash"><span class="card-text">Geometry Dash</span></div></li>
-            <li><div class="card" onclick="openGame('https://8ball.cloudzyro.app/', '8Ball Pool')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQDXxj4nWBG57shuWLgrAZalDrnAF-CINBQ&s" alt="8Ball Pool"><span class="card-text">8Ball Pool</span></div></li>
-            <li><div class="card" onclick="openGame('https://snowrider.cloudzyro.app/', 'Snow Rider 3D')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7HUapu5amnY5nfYojuBTCRQBThbOGsPKl_Q&s" alt="Snow Rider 3D"><span class="card-text">Snow Rider 3D</span></div></li>
+            <li><div class="card" onclick="openGame('https://geometry-dash-webport.vrgamer262.workers.dev/', 'Geometry Dash')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCd8DHW4zOb9QqjJ59t9FpV8LnEeKwIttiaw&s" alt="Geometry Dash"><span class="card-text">Geometry Dash</span></div></li>
+            <li><div class="card" onclick="openGame('https://8ballpool.vrgamer262.workers.dev/', '8Ball Pool')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkQDXxj4nWBG57shuWLgrAZalDrnAF-CINBQ&s" alt="8Ball Pool"><span class="card-text">8Ball Pool</span></div></li>
+            <li><div class="card" onclick="openGame('https://snowrider3d.vrgamer262.workers.dev/', 'Snow Rider 3D')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7HUapu5amnY5nfYojuBTCRQBThbOGsPKl_Q&s" alt="Snow Rider 3D"><span class="card-text">Snow Rider 3D</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/paperio2/', 'Paper.io 2')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbOYDL-XogArpPn5yhnKk4E0pRDmWTIRXnxA&s" alt="Paper.io 2"><span class="card-text">Paper.io 2</span></div></li>
-            <li><div class="card" onclick="openGame('https://drive.cloudzyro.app/', 'Drive Mad')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS978Fp0DG45horfcROMLIbcBrNSrHrzpTEpw&s" alt="Drive Mad"><span class="card-text">Drive Mad</span></div></li>
-            <li><div class="card" onclick="openGame('https://slope.cloudzyro.app/', 'Slope')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5EMgot0amp5hJr5qNN5_XPgSbR1Lo10Ce4CxUwK8GQY5wEHcPr3KW8lfZ&s=10" alt="Slope"><span class="card-text">Slope</span></div></li>
+            <li><div class="card" onclick="openGame('https://drive-mad-cf.vrgamer262.workers.dev/', 'Drive Mad')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS978Fp0DG45horfcROMLIbcBrNSrHrzpTEpw&s" alt="Drive Mad"><span class="card-text">Drive Mad</span></div></li>
+            <li><div class="card" onclick="openGame('https://slope.vrgamer262.workers.dev/', 'Slope')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5EMgot0amp5hJr5qNN5_XPgSbR1Lo10Ce4CxUwK8GQY5wEHcPr3KW8lfZ&s=10" alt="Slope"><span class="card-text">Slope</span></div></li>
             <li><div class="card" onclick="openGame('https://slope2.vrgamer262.workers.dev/', 'Slope 2')"><img loading="lazy" decoding="async" src="https://user-images.githubusercontent.com/81763982/162584270-725a5365-84c9-4645-be29-bb4ed786d812.png" alt="Slope 2"><span class="card-text">Slope 2</span></div></li>
-            <li><div class="card" onclick="openGame('https://tubejumpers.cloudzyro.app/', 'Tube Jumpers')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrRUxFpC2DxuSdDpblsfSVLjduLqvzH5jVdg&s" alt="Tube Jumpers"><span class="card-text">Tube Jumpers</span></div></li>
+            <li><div class="card" onclick="openGame('https://tube-jumpers.vrgamer262.workers.dev/', 'Tube Jumpers')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrRUxFpC2DxuSdDpblsfSVLjduLqvzH5jVdg&s" alt="Tube Jumpers"><span class="card-text">Tube Jumpers</span></div></li>
             <li><div class="card" onclick="openGame('https://pac-man-2.vrgamer262.workers.dev/', 'PacMan 2')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNLZvtt71RKK-qtH3aOkGdy4mq2eF874psqQ&s" alt="PacMan 2"><span class="card-text">PacMan 2</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/google-snake/', 'Snake')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVpbxMUiGrJo8UHOvmk5r1P7-4j2NGScVpdonJzHcjKQ&s" alt="Snake"><span class="card-text">Snake</span></div></li>
             <li><div class="card" onclick="openGame('https://cyberpunk-tank.vercel.app/', 'CyberPunk Tank')"><img loading="lazy" decoding="async" src="https://imgs.search.brave.com/dUlfvnyVDET4V50tRhqCGarxvAXdcRUICLWP2HHVO1U/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly93d3cu/dHJ1ZWFjaGlldmVt/ZW50cy5jb20vZ2Ft/ZWltYWdlLzI2MDE2/NF8wLmpwZw" alt="CyberPunk Tank"><span class="card-text">CyberPunk Tank</span></div></li>
-            <li><div class="card" onclick="openGame('https://ragdoll.cloudzyro.app/', 'Ragdoll Hit')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrl4l9L8BUtQwMrcLW35HduD6rH_nyd6a325ufBc0uPEBoThEmQR9-xtzX&s=10" alt="Ragdoll Hit"><span class="card-text">Ragdoll Hit</span></div></li>
+            <li><div class="card" onclick="openGame('https://ragdoll-hit.vrgamer262.workers.dev/', 'Ragdoll Hit')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrl4l9L8BUtQwMrcLW35HduD6rH_nyd6a325ufBc0uPEBoThEmQR9-xtzX&s=10" alt="Ragdoll Hit"><span class="card-text">Ragdoll Hit</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/territorial.io/', 'Territorial.io')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpaJ_2vBueQc_fMJhCXx3JFuBf-pALbA3m_A&s" alt="Territorial.io"><span class="card-text">Territorial.io</span></div></li>
+            <li><div class="card" onclick="openGame('https://anthonycoding262.github.io/hd_fnaf/', 'All FNAF Games (Broken)')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQENAseWNj0BP2F45sfFwyz1DsfAUbf4U7YNg&s" alt="All FNAF Games (Broken)"><span class="card-text">All FNAF Games (Broken)</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/wordle/', 'Wordle')"><img loading="lazy" decoding="async" src="https://imgs.search.brave.com/xx3Ekde3r8AC54sK3pKVFK04s-9bLOQMI_NXrcroNOQ/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy90/aHVtYi84LzhlL1dv/cmRsZV9Mb2NrdXAu/c3ZnLzI1MHB4LVdv/cmRsZV9Mb2NrdXAu/c3ZnLnBuZw" alt="Wordle"><span class="card-text">Wordle</span></div></li>
+            <li><div class="card" onclick="openGame('https://freak-games-studio.github.io/talking-ben/', 'Talking Ben')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXloBJC5TzcQY2NevbZMOPYrFPx9xCv7EEng&s" alt="Talking Ben"><span class="card-text">Talking Ben</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/balatro-web/', 'Balatro')"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/en/thumb/8/89/Balatro_cover.jpg/250px-Balatro_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="Balatro"><span class="card-text">Balatro</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/rb2/', 'Retro Bowl 2')"><img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQngUW5djcn25H2roJW8IbGgsQ7qYHmmUOVug&s" alt="Retro Bowl 2"><span class="card-text">Retro Bowl 2</span></div></li>
+            <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/FnF-Psych-Engine-0.5.1-HTML/', 'Friday Night Funkin')"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d2/Friday_Night_Funkin%27_logo.svg/250px-Friday_Night_Funkin%27_logo.svg.png" alt="Friday Night Funkin"><span class="card-text">Friday Night Funkin</span></div></li>
+            <li><div class="card" onclick="openGame('https://www.google.com/logos/2019/july4th19/r6/july4th19.html?hl=en', 'Doodle Baseball')"><img loading="lazy" decoding="async" src="https://www.google.com/logos/doodles/2019/fourth-of-july-2019-6225363087654912.2-2xa.gif" alt="Doodle Baseball"><span class="card-text">Doodle Baseball</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/puzzle/', 'Puzzle')"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/VRGamer262Real/puzzle/main/gif/1.gif" alt="Puzzle"><span class="card-text">Puzzle</span></div></li>
             <li><div class="card" onclick="openGame('https://flight.tarmizi.id/', 'Flight Simulator')"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/duTeCHR363s/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBh2zk5Dm56Rf3cVDMfWnvVIc06BA" alt="Flight Simulator"><span class="card-text">Flight Simulator</span></div></li>
             <li><div class="card" onclick="openGame('https://vrgamer262real.github.io/2d_farming_sim/', 'Farm Simulator 2D')"><img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.10230.14299110548313627.7e916051-145b-467d-9222-536b54bd914d.dc5e8877-ad6a-4363-a2c2-691cac6a8715" alt="Farming Simulator 2D"><span class="card-text">Farming Simulator 2D</span></div></li>
@@ -1812,6 +1862,28 @@ html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52
     <section id="music">
         <p class="eyebrow">SOUNDTRACK</p>
         <h1>Audio Systems</h1>
+
+        <div class="music-db">
+            <div class="section-heading-row" style="margin-bottom: 12px">
+                <p class="eyebrow">MUSIC DB · iTUNES SEARCH</p>
+                <span class="music-db-hint">Search any song, artist or album — previews play right here.</span>
+            </div>
+            <form id="musicDbForm" class="music-db-search" autocomplete="off" onsubmit="return false;">
+                <input id="musicSearchInput" type="text" placeholder="Search the music library — e.g. “bohemian rhapsody”…" aria-label="Search music" spellcheck="false">
+                <button type="button" id="musicSearchBtn" class="btn">Search</button>
+            </form>
+            <div class="music-db-chips" id="musicDbChips" role="group" aria-label="Popular searches">
+                <button type="button" class="chip" data-term="pop">Pop</button>
+                <button type="button" class="chip" data-term="synthwave">Synthwave</button>
+                <button type="button" class="chip" data-term="lofi">Lofi</button>
+                <button type="button" class="chip" data-term="jazz">Jazz</button>
+                <button type="button" class="chip" data-term="r&amp;b">R&B</button>
+                <button type="button" class="chip" data-term="rock">Rock</button>
+            </div>
+            <ul id="musicDbResults" class="music-db-results" role="list" aria-label="Search results"></ul>
+            <p id="musicDbStatus" class="section-subtitle music-db-status" aria-live="polite"></p>
+        </div>
+
         <div class="panel">
             <h3>Now Playing</h3>
             <audio id="player" controls loop preload="none" style="width: 100%; accent-color: var(--accent)"></audio>
@@ -3523,6 +3595,10 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
         function pMusic(src, name) {
             const player = $('player');
             if (!player) return;
+            musicDbCurrentId = null;
+            musicDbPlaying = false;
+            setMusicDbStatus('');
+            updateRowState();
             player.src = src;
             player.play()?.then(() => {
                 $('music-status').textContent = `Now playing: ${name}`;
@@ -3531,6 +3607,233 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
                 $('music-status').textContent = `Ready to play ${name}. Press play on the audio controls.`;
             });
         }
+
+        // ---- Music DB · iTunes Search API ----
+        const MUSIC_ART_FALLBACK = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52"><rect width="100%" height="100%" rx="12" fill="#121a26"/><text x="50%" y="55%" font-family="system-ui,sans-serif" font-size="22" fill="#7d92a8" text-anchor="middle" dominant-baseline="middle">♫</text></svg>')}`;
+        let musicDbAutoLoaded = false;
+        let musicDbCurrentId = null;
+        let musicDbPlaying = false;
+        let musicDbToken = 0;
+        let musicDbLastTerm = '';
+        let musicDbCurrentList = [];
+
+        function formatDuration(ms) {
+            const n = Number(ms);
+            if (!Number.isFinite(n) || n <= 0) return '';
+            const total = Math.round(n / 1000);
+            const m = Math.floor(total / 60);
+            const s = total % 60;
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function musicDbResultsEl() { return $('musicDbResults'); }
+        function musicDbStatusEl() { return $('musicDbStatus'); }
+        function musicSearchInputEl() { return $('musicSearchInput'); }
+        function musicChipsEl() { return $('musicDbChips'); }
+
+        function setMusicDbStatus(html) {
+            const el = musicDbStatusEl();
+            if (el) el.innerHTML = html || '';
+        }
+
+        function renderEmptyHint(message, isError) {
+            const results = musicDbResultsEl();
+            if (!results) return;
+            results.innerHTML = `<li class="music-hint" role="listitem"><span aria-hidden="true">♫</span><span>${message}</span></li>`;
+        }
+
+        function renderLoadingHint() {
+            const results = musicDbResultsEl();
+            if (!results) return;
+            results.innerHTML = `<li class="music-hint" role="listitem"><span aria-hidden="true">🎵</span><span>Searching the iTunes catalog…</span></li>`;
+        }
+
+        function renderMusicResults(list, term) {
+            const results = musicDbResultsEl();
+            if (!results) return;
+            if (!Array.isArray(list) || !list.length) {
+                renderEmptyHint(term ? `No matches for “${escapeHtml(term)}” — try another search.` : 'Type a song, artist or album to search the music library.');
+                setMusicDbStatus(term ? `No matches for “${escapeHtml(term)}” — try another term.` : '');
+                return;
+            }
+            musicDbCurrentList = list;
+            results.innerHTML = list.map((track) => {
+                const id = String(track?.trackId ?? '');
+                const title = escapeHtml(track?.trackName || 'Unknown track');
+                const artist = escapeHtml(track?.artistName || 'Unknown artist');
+                const album = escapeHtml(track?.collectionName || '');
+                const year = String(track?.releaseDate || '').slice(0, 4);
+                const explicit = track?.trackExplicitness === 'explicit' || track?.collectionExplicitness === 'explicit';
+                const dur = formatDuration(track?.trackTimeMillis);
+                const art = String(track?.artworkUrl100 || track?.artworkUrl60 || '').trim() || MUSIC_ART_FALLBACK;
+                const itunesUrl = String(track?.trackViewUrl || track?.collectionViewUrl || '').trim();
+                const previewUrl = String(track?.previewUrl || '').trim();
+                const isCurrent = id && id === musicDbCurrentId;
+                const isPlayingIcon = isCurrent && musicDbPlaying;
+                const ariaLabel = `${isPlayingIcon ? 'Pause' : 'Play'} ${track?.trackName || 'track'}`;
+                return `<li class="music-row${isCurrent ? ' playing' : ''}" data-id="${escapeHtml(id)}" tabindex="0" role="listitem" aria-label="${ariaLabel}">
+                    <button class="music-play" type="button" aria-label="${ariaLabel}" ${previewUrl ? '' : 'disabled'}>${isPlayingIcon ? '⏸' : (previewUrl ? '▶' : '—')}</button>
+                    <img class="music-art" src="${escapeHtml(art)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${MUSIC_ART_FALLBACK}';" />
+                    <div class="music-meta">
+                        <span class="music-title">${title}${explicit ? '<span class="music-badge" title="Explicit">E</span>' : ''}</span>
+                        <span class="music-sub">${artist}${album ? ' · ' + album : ''}${year ? ' — ' + year : ''}</span>
+                    </div>
+                    <div class="music-right">
+                        ${dur ? `<span class="music-dur">${dur}</span>` : ''}
+                        ${itunesUrl ? `<a class="music-itunes" href="${escapeHtml(itunesUrl)}" target="_blank" rel="noopener noreferrer" title="Open in iTunes" aria-label="Open ${title} in iTunes">↗</a>` : ''}
+                    </div>
+                </li>`;
+            }).join('');
+            setMusicDbStatus(`${list.length} result${list.length === 1 ? '' : 's'} — click a row to play preview audio · previews are ~30s clips`);
+        }
+
+        function updateRowState() {
+            const results = musicDbResultsEl();
+            if (!results) return;
+            const rows = results.querySelectorAll('.music-row[data-id]');
+            rows.forEach((row) => {
+                const id = row.getAttribute('data-id');
+                const track = musicDbCurrentList.find(t => String(t.trackId) === id);
+                const isCurrent = id && id === musicDbCurrentId;
+                const icon = isCurrent && musicDbPlaying ? '⏸' : (track?.previewUrl ? '▶' : '—');
+                row.classList.toggle('playing', Boolean(isCurrent));
+                const btn = row.querySelector('.music-play');
+                if (btn) {
+                    btn.textContent = icon;
+                    const previewUrl = String(track?.previewUrl || '').trim();
+                    if (!previewUrl) btn.setAttribute('disabled', 'true');
+                    else btn.removeAttribute('disabled');
+                }
+            });
+        }
+
+        function playMusicTrack(trackId) {
+            const track = musicDbCurrentList.find(t => String(t.trackId) === String(trackId));
+            if (!track || !String(track?.previewUrl || '').trim()) return;
+            const player = $('player');
+            if (!player) return;
+            const isCurrentAndPlaying = String(musicDbCurrentId) === String(trackId) && !player.paused && musicDbPlaying;
+            if (isCurrentAndPlaying) {
+                player.pause();
+                musicDbPlaying = false;
+                updateRowState();
+                return;
+            }
+            musicDbCurrentId = String(track.trackId);
+            musicDbPlaying = true;
+            const name = `${track.trackName} — ${track.artistName}`;
+            player.src = track.previewUrl;
+            player.play()?.then(() => {
+                musicDbPlaying = true;
+                setMusicDbStatus(`Now playing: <strong>${escapeHtml(track.trackName)}</strong> — ${escapeHtml(track.artistName)} · iTunes preview`);
+                const statusEl = $('music-status');
+                if (statusEl) statusEl.textContent = `Now playing: ${name}`;
+                showToast(`Playing: ${track.trackName}`);
+                updateRowState();
+            }).catch(() => {
+                musicDbPlaying = false;
+                try { player.pause(); } catch {}
+                const statusEl = $('music-status');
+                if (statusEl) statusEl.textContent = `Ready to play ${name}. Press play on the audio controls.`;
+                updateRowState();
+            });
+        }
+
+        function searchMusicDb(term, opts) {
+            const q = String(term ?? '').trim();
+            const autoload = Boolean(opts && opts.autoload);
+            if (!q) {
+                musicDbCurrentList = [];
+                renderEmptyHint('Type a song, artist or album to search the music library.');
+                setMusicDbStatus('');
+                return Promise.resolve();
+            }
+            const token = ++musicDbToken;
+            musicDbLastTerm = q;
+            renderLoadingHint();
+            setMusicDbStatus(`Searching… <em>“${escapeHtml(q)}”</em>`);
+            const url = `https://itunes.apple.com/search?term=${encodeURIComponent(q)}&entity=song&limit=12`;
+            return fetch(url, { cache: 'no-cache', headers: { Accept: 'application/json' } })
+                .then(res => {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.json();
+                })
+                .then(data => {
+                    if (token !== musicDbToken) return;
+                    const list = Array.isArray(data?.results) ? data.results : [];
+                    renderMusicResults(list, q);
+                })
+                .catch(err => {
+                    if (token !== musicDbToken) return;
+                    musicDbCurrentList = [];
+                    renderEmptyHint('Could not reach the music library.', true);
+                    setMusicDbStatus(`Couldn't reach the music DB — check your connection and <button type="button" class="music-retry">retry</button>.`);
+                });
+        }
+
+        function clearChipActive() {
+            const chips = musicChipsEl();
+            if (chips) chips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        }
+
+        function wireMusicDb() {
+            const form = $('musicDbForm');
+            const input = musicSearchInputEl();
+            const btn = $('musicSearchBtn');
+            const chips = musicChipsEl();
+            const results = musicDbResultsEl();
+            const status = musicDbStatusEl();
+            if (!form || !input || !results) return;
+
+            let debounceTimer = null;
+            input.addEventListener('input', () => {
+                clearChipActive?.();
+                const q = input.value.trim();
+                if (!q) { renderEmptyHint('Type a song, artist or album to search the music library.'); setMusicDbStatus(''); musicDbCurrentList = []; return; }
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => searchMusicDb(q), 420);
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') { e.preventDefault(); clearTimeout(debounceTimer); searchMusicDb(input.value.trim()); }
+            });
+            btn?.addEventListener('click', () => { clearTimeout(debounceTimer); searchMusicDb(input.value.trim()); });
+            chips?.addEventListener('click', (e) => {
+                const chip = e.target.closest('.chip[data-term]');
+                if (!chip) return;
+                const term = chip.getAttribute('data-term') || '';
+                chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === chip));
+                input.value = term;
+                searchMusicDb(term);
+            });
+            results.addEventListener('click', (e) => {
+                if (e.target.closest('a.music-itunes')) return; // let the link open in iTunes
+                const row = e.target.closest('.music-row[data-id]');
+                if (!row) return;
+                playMusicTrack(row.getAttribute('data-id'));
+            });
+            results.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const row = e.target.closest('.music-row[data-id]');
+                if (!row) return;
+                e.preventDefault();
+                playMusicTrack(row.getAttribute('data-id'));
+            });
+            status?.addEventListener('click', (e) => {
+                if (!e.target.closest('.music-retry')) return;
+                searchMusicDb(musicSearchInputEl()?.value?.trim() || musicDbLastTerm);
+            });
+            renderEmptyHint('Type a song, artist or album to search the music library — previews play right here.');
+        }
+
+        (function initMusicDbPlayerSync() {
+            const player = $('player');
+            if (!player) return;
+            player.addEventListener('play', () => { musicDbPlaying = true; updateRowState(); });
+            player.addEventListener('pause', () => { musicDbPlaying = false; updateRowState(); });
+            player.addEventListener('ended', () => { musicDbPlaying = false; updateRowState(); });
+        })();
+
+        wireMusicDb();
 
         // Profile & Backups
         function detectSafeAvatar() {
@@ -3838,7 +4141,12 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
         document.querySelectorAll('.nav a').forEach((link) => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
-                showSec(link.id.replace(/^nav-/, ''));
+                const sectionId = link.id.replace(/^nav-/, '');
+                showSec(sectionId);
+                if (sectionId === 'music' && !musicDbAutoLoaded) {
+                    musicDbAutoLoaded = true;
+                    searchMusicDb('pop');
+                }
             });
         });
 
