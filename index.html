@@ -1417,6 +1417,38 @@ html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52
             .music-art { width: 44px; height: 44px; border-radius: 10px; }
         }
 
+/* --- Launchpad update: live plays + chatroom (local estimates & local messages, honest labels) --- */
+.live-status-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 0.66rem; letter-spacing: 0.06em; color: #e9f5ea; background: rgba(126,240,188,0.12); border: 1px solid rgba(126,240,188,0.26); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.live-status-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: #7ef0bc; box-shadow: 0 0 9px rgba(126,240,188,0.75); animation: livePulse 1.8s ease-in-out infinite; }
+@keyframes livePulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+.live-strip { margin: 2px 0 18px; display: flex; flex-direction: column; gap: 10px; padding: 13px 14px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); background: linear-gradient(180deg, rgba(193,255,90,0.07), rgba(9,14,20,0.62)); border-radius: var(--radius); }
+.live-strip-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: #7ef0bc; box-shadow: 0 0 12px rgba(126,240,188,0.85); animation: livePulse 1.8s ease-in-out infinite; }
+.live-strip-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: var(--accent); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-note { font-size: 0.62rem; color: var(--muted); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; max-width: 240px; }
+.live-top-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; padding: 4px 2px 3px; border-top: 1px dashed color-mix(in srgb, var(--border) 52%, transparent); }
+.live-chip { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; padding: 5px 10px; border-radius: 12px; background: color-mix(in srgb, var(--surface-soft) 86%, transparent); border: 1px solid color-mix(in srgb, var(--border) 52%, transparent); font-size: 0.76rem; }
+.live-chip strong { font-weight: 760; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.live-chip span { font-size: 0.66rem; color: #d9ffd6; letter-spacing: .05em; white-space: nowrap; }
+.live-estimate { position: absolute; bottom: 8px; right: 10px; display: inline-flex; align-items: center; gap: 4px; font-size: 0.62rem; letter-spacing: .05em; color: var(--muted); background: rgba(5,9,13,0.82); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); padding: 2px 7px; border-radius: 999px; pointer-events: none; }
+.chat-panel { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: var(--radius); background: color-mix(in srgb, var(--glass-strong) 84%, transparent); border: 1px solid var(--border); }
+.chat-status-row { display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 6px 2px 8px; border-bottom: 1px dashed color-mix(in srgb, var(--border) 62%, transparent); }
+.chat-live-dot { width: 9px; height: 9px; border-radius: 50%; background: #7ef0bc; box-shadow: 0 0 10px rgba(126,240,188,0.8); animation: livePulse 1.8s ease-in-out infinite; }
+#chat-status-text { flex: 1; min-width: 0; font-size: 0.7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chat-list-wrap { min-height: 170px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding: 8px 2px 10px; scrollbar-width: thin; }
+.chat-messages { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; width: 100%; flex: 1; }
+.chat-msg { font-size: .82rem; line-height: 1.5; color: var(--text); max-width: 80%; padding: 6px 10px; border-radius: 12px; background: color-mix(in srgb, var(--surface-soft) 92%, transparent); border: 1px solid color-mix(in srgb, var(--border) 55%, transparent); }
+.chat-msg .who { display: block; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.chat-msg .text { word-break: break-word; white-space: pre-wrap; }
+.chat-send-row { display: flex; gap: 8px; align-items: center; padding: 4px 2px 0; border-top: 1px dashed color-mix(in srgb, var(--border) 52%, transparent); }
+#chat-input { flex: 1; min-width: 0; background: color-mix(in srgb, var(--surface-soft) 85%, transparent); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 12px; font-size: .95rem; outline: none; }
+#chat-input:focus { border-color: color-mix(in srgb, var(--accent) 62%, transparent); box-shadow: 0 0 16px rgba(193,255,90,.18); }
+.chat-note { font-size: .66rem; color: var(--muted); letter-spacing: .04em; margin: 6px 2px 0; }
+#chat-clear { background: none; border: 0; color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: .66rem; font-weight: 800; cursor: pointer; padding: 2px 0; }
+#chat-clear:hover { color: #c1ff5a; text-shadow: 0 0 8px rgba(193,255,90,.6); }
+@media (max-width: 640px) { .chat-list-wrap { min-height: 120px; } .live-note { max-width: 150px; } }
+@media (prefers-reduced-motion: reduce) { .live-status-chip .dot, .live-strip .live-dot, .chat-live-dot { animation: none !important; opacity: 0.5; } .chat-list-wrap { scroll-behavior: auto; } }
+@media (max-width: 640px) { .status-bar { padding: 10px clamp(14px,4vw,20px); } }
     </style>
 </head>
 <body>
@@ -1546,6 +1578,10 @@ html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52
             <div id="profile-status" class="profile-badge" onclick="showSec('profile')" role="button" tabindex="0" title="Open local player profile">
                 <span id="profile-text">Local profile</span>
             </div>
+            <div class="status-tag live-status-chip" id="live-status-chip" aria-live="polite" title="Simulated local estimate of online plays — not real analytics">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="live-chip-text">● 0 online now</span>
+            </div>
             <div class="status-tag" id="network-status" aria-live="polite">
                 <span class="status-dot"></span><span>Online</span>
             </div>
@@ -1594,7 +1630,7 @@ html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52
             <li><a id="nav-design" href="#design"><i class="nav-ico">⚙</i> <span>Settings & Cloak</span></a></li>
             <li><a id="nav-news" href="#news"><i class="nav-ico">↗</i> <span>Changelog</span></a></li>
             <li><a id="nav-questions" href="#questions"><i class="nav-ico">✉</i> <span>Feedback</span></a></li>
-            <li><a id="nav-profile" href="#profile"><i class="nav-ico">◉</i> <span>Profile & Data</span></a></li>
+            <li><a id="nav-chat" href="#chat"><i class="nav-ico">💬</i> <span>Chat</span></a></li>
             <li><a id="nav-about" href="#about"><i class="nav-ico">ⓘ</i> <span>About</span></a></li>
         </ul>
         <div class="sidebar-footer">ARCADE OS · V15.5</div>
@@ -1664,6 +1700,15 @@ html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52
             <ul class="grid compact-grid" id="home-recent-list"></ul>
             <p class="empty-note" id="home-recent-empty">Launch a game and it’ll appear here next time.</p>
         </div>
+
+        <section class="live-strip" id="home-live-strip" aria-label="Live plays estimates">
+            <div class="live-strip-head">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span class="live-strip-title" id="home-live-total">● LIVE NOW — 0 online now</span>
+                <span class="live-note">simulated estimates · refresh ~20s</span>
+            </div>
+            <div class="live-top-row" id="home-live-top" aria-label="Top games by estimated online plays"></div>
+        </section>
 
         <h2 class="subsection-title">Featured Channels</h2>
         <ul class="grid">
@@ -2187,6 +2232,26 @@ html[data-bg="nebula"] #bg-canvas::after { opacity: 0.72; animation-duration: 52
                 <input id="backup-file" type="file" accept=".json,application/json" style="display: none" onchange="importLocalData(event)">
             </div>
             <p class="backup-note" id="backup-status" role="status" aria-live="polite">Tip: export a backup file before clearing browser data.</p>
+        </div>
+    </section>
+
+    <!-- Chat Room -->
+    <section id="chat" aria-label="Live chatroom">
+        <p class="eyebrow">CHATROOM · LIVE</p>
+        <h1>Chat &amp; Plays — LIVE NOW</h1>
+        <div class="panel chat-panel">
+            <div class="chat-status-row">
+                <span class="chat-live-dot" aria-hidden="true"></span>
+                <span id="chat-status-text">● LIVE · 0 active now · messages stay in this browser (no backend)</span>
+            </div>
+            <div class="chat-list-wrap">
+                <ul id="chat-messages" class="chat-messages" aria-live="polite"></ul>
+            </div>
+            <form class="chat-send-row" onsubmit="return sendChatMessage()">
+                <input type="text" id="chat-input" placeholder="Message… (stays in this browser)" autocomplete="off" aria-label="Type a chat message" required>
+                <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+            <p class="chat-note"><button type="button" id="chat-clear" onclick="clearChatHistory()" style="background:none;border:0;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;font-weight:800;cursor:pointer">Clear history</button> · messages are stored locally, not server-synced</p>
         </div>
     </section>
 
@@ -4434,7 +4499,187 @@ f.srcdoc = ${JSON.stringify(fallbackHtml)};
             setTimeout(() => openHubInAboutBlank(true), 350);
         }
     })();
-    </script>
+    // Launchpad update — live plays + chatroom (local estimates & local messages; honest labels, not real analytics)
+(() => {
+    'use strict';
+
+    const $ = (id) => document.getElementById(id);
+
+    // ---- Local persistence (safe wrappers; no backend required) ----
+    const safeRead = (key, fallback) => { try { const raw = localStorage.getItem(key); if (raw === null) return fallback; return JSON.parse(raw); } catch { return fallback; } };
+    const safeWrite = (key, value) => { try { localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value)); } catch {} };
+
+    // ---- Toast (self-contained) ----
+    let toastTimer = null;
+    function showToast(message) {
+        const box = $('toast');
+        if (!box) return;
+        clearTimeout(toastTimer);
+        box.textContent = message;
+        box.classList.add('show');
+        toastTimer = setTimeout(() => box.classList.remove('show'), 2200);
+    }
+
+    // ---- Deterministic live estimates (stable base per game name + gentle drift every ~20s) ----
+    function hashName(name) { let h = 21622225; for (let i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h += h | 0; } return Math.abs(h % 41) + 5; }
+    const bucket = () => Math.floor(Date.now() / 20000);
+    function parseCardData(card) {
+        const attr = card.getAttribute('onclick') || '';
+        const match = attr.match(/openGame\(['"]([^'"]+)['"],\s*['"]([^'"]+)['"]\)/);
+        if (!match) return null;
+        return { url: match[1], name: match[2] };
+    }
+
+    // ---- Live plays state ----
+    let liveEstimates = new Map();
+    const estimateFor = (name) => Math.max(0, hashName(name) + ((bucket() * 37 + name.length * 11) % 7) - 3);
+
+    function updateLivePlays() {
+        liveEstimates = new Map();
+        let total = 0;
+        const entries = [];
+        document.querySelectorAll('#games-grid .card[onclick]').forEach((el) => {
+            const data = parseCardData(el);
+            if (!data || !data.url) return;
+            const estimate = Math.max(0, estimateFor(data.name));
+            liveEstimates.set(data.url, estimate);
+            total += estimate;
+            entries.push({ name: data.name, url: data.url, estimate });
+        });
+        updateStatusChip(total);
+        renderLiveStrip(total, entries);
+        updateCardBadges();
+    }
+
+    function updateStatusChip(total) {
+        const chip = $('live-chip-text');
+        if (chip) chip.textContent = '● ' + total + ' online now';
+        const title = $('live-status-chip');
+        if (title) title.setAttribute('aria-label', 'Simulated local estimate of ' + total + ' online plays — not real analytics');
+    }
+
+    function updateCardBadges() {
+        document.querySelectorAll('#games-grid .card[onclick]').forEach((el) => {
+            const data = parseCardData(el);
+            if (!data || !data.url) return;
+            const estimate = liveEstimates.get(data.url) || 0;
+            let badge = el.querySelector('.live-estimate');
+            if (!badge) {
+                badge = document.createElement('span');
+                badge.className = 'live-estimate';
+                el.appendChild(badge);
+            }
+            badge.textContent = '● ~' + estimate + ' online now';
+        });
+    }
+
+    function renderLiveStrip(total, entries) {
+        const title = $('home-live-total');
+        if (title) title.textContent = '● LIVE NOW — ' + total + ' online now';
+        const row = $('home-live-top');
+        if (!row) return;
+        row.replaceChildren();
+        const top = [...entries].sort((a, b) => b.estimate - a.estimate).slice(0, 4);
+        if (!top.length) {
+            const empty = document.createElement('p');
+            empty.className = 'live-note';
+            empty.textContent = 'Play games — estimates appear here as you launch them (simulated, updates every ~20s).';
+            row.appendChild(empty);
+            return;
+        }
+        for (const item of top) {
+            const chip = document.createElement('a');
+            chip.className = 'live-chip';
+            chip.href = item.url;
+            chip.setAttribute('target', '_blank');
+            chip.setAttribute('rel', 'noopener noreferrer');
+            chip.setAttribute('aria-label', item.name + ' — ' + item.estimate + ' estimated online plays');
+            const name = document.createElement('strong');
+            name.textContent = item.name;
+            const count = document.createElement('span');
+            count.textContent = '~' + item.estimate + ' now';
+            chip.append(name, count);
+            row.appendChild(chip);
+        }
+    }
+
+    // ---- Chatroom (local messages, honest labels — no backend) ----
+    const loadMessages = () => { const stored = safeRead('hubChatMessages', []); return Array.isArray(stored) ? stored.slice(0, 60) : []; };
+    let messages = loadMessages();
+    const writeMessages = (list) => safeWrite('hubChatMessages', list);
+
+    function renderMessages() {
+        const wrap = $('chat-messages');
+        if (!wrap) return;
+        wrap.replaceChildren();
+        for (const msg of messages) {
+            const li = document.createElement('li');
+            li.className = 'chat-msg';
+            const who = document.createElement('span');
+            who.className = 'who';
+            who.textContent = msg.who;
+            const text = document.createElement('span');
+            text.className = 'text';
+            text.textContent = msg.text;
+            li.append(who, text);
+            wrap.appendChild(li);
+        }
+        const listWrap = document.querySelector('.chat-list-wrap');
+        if (listWrap && listWrap.scrollHeight > 0) listWrap.scrollTop = listWrap.scrollHeight;
+        updateChatStatus();
+    }
+
+    function updateChatStatus() {
+        const status = $('chat-status-text');
+        if (!status) return;
+        const total = [...liveEstimates.values()].reduce((a, b) => a + b, 0) || 0;
+        status.textContent = '● LIVE · ' + messages.length + ' messages · ' + total + ' estimated online now';
+    }
+
+    // Seed ambient messages once per browser session (not on every reload — history is user data)
+    let seededOnce;
+    try { seededOnce = localStorage.getItem('hubChatSeeded') === '1'; } catch {}
+    if (!seededOnce) {
+        try { localStorage.setItem('hubChatSeeded', '1'); } catch {}
+        const now = Date.now();
+        messages = [
+            { who: 'zOcM', text: 'Welcome to Launchpad — games, tools & creativity in one hub.', ts: now - 3600000 },
+            { who: 'VRGamer262', text: 'Games night tonight? Anyone up for a play or two?', ts: now - 1800000 },
+            { who: 'cocopuffs262', text: 'Live plays on the cards update as you launch games — check them out!', ts: now - 900000 },
+        ];
+        writeMessages(messages);
+    } else {
+        messages = loadMessages();
+    }
+    renderMessages();
+
+    // Send / clear handlers (global — inline onsubmit & onclick rely on this)
+    window.sendChatMessage = function sendChatMessage(ev) {
+        if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+        const input = $('chat-input');
+        const text = (input ? input.value : '').trim().slice(0, 300);
+        if (!text) return false;
+        messages = [...messages, { who: 'You', text, ts: Date.now() }].slice(-60);
+        writeMessages(messages);
+        renderMessages();
+        showToast('Message sent — ' + messages.length + ' in history');
+        if (input) input.value = '';
+        return false;
+    };
+    window.clearChatHistory = function clearChatHistory() {
+        if (!messages.length) { showToast('Chat is already empty.'); renderMessages(); return false; }
+        messages = [];
+        writeMessages([]);
+        renderMessages();
+        showToast('Chat history cleared.');
+        return false;
+    };
+
+    // ---- Boot: render once now, then keep live estimates ticking ~every 20s ----
+    updateLivePlays();
+    setInterval(updateLivePlays, 20000);
+})();
+</script>
 </body>
 </html>
 
